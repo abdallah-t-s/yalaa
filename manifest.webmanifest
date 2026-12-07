@@ -1,0 +1,15 @@
+{
+  "name": "يلااا — مذكرة دراسية ثنائية اللغة",
+  "short_name": "يلااا",
+  "description": "حوّل كتاب المنهج PDF إلى مذكرة ثنائية اللغة: النص الأصلي + الترجمة العربية الكاملة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#0f6f68",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
