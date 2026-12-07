@@ -118,7 +118,6 @@ footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
     <div class="logo">ي</div>
     <div class="brand">يلااا <small>مذكرة دراسية ثنائية اللغة</small></div>
     <div class="spacer"></div>
-    <button class="btn ghost sm" id="btn-settings">الإعدادات</button>
   </div>
 </header>
 
@@ -183,10 +182,9 @@ footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 
     <div class="card">
       <h2>هات المذكرة</h2>
-      <p class="lead">المسار الأساسي بمفتاح Gemini المجاني — تحطه مرة واحدة في الإعدادات، ويترجم ويشرح ويعمل جدول مصطلحات وملخص ليلة الامتحان وأسئلة MCQ. وفيه ترجمة سريعة من غير مفتاح كبديل.</p>
+      <p class="lead">الترجمة والشرح بيشتغلوا من غير أي إعداد منك: البرنامج يترجم جملة بجملة، ويعمل شرح ومصطلحات وملخص وملاحق، وبعدها تصدّر المذكرة PDF.</p>
       <div class="row">
-        <button class="btn primary" id="btn-translate">ترجم واشرح (مفتاح Gemini)</button>
-        <button class="btn" id="btn-direct">ترجمة سريعة من غير مفتاح</button>
+        <button class="btn primary" id="btn-translate">ترجم واشرح المذكرة</button>
         <button class="btn ghost" id="btn-import">استيراد مذكرة JSON</button>
         <input type="file" id="memo-file" accept="application/json,.json" class="hidden" />
       </div>
@@ -221,18 +219,6 @@ footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 <footer>يلااا — يشتغل على جهازك بالكامل. الملفات محفوظة في المتصفح، مفيش سيرفر ومفيش حساب.</footer>
 <div class="toast" id="toast"><div></div></div>
 
-<dialog id="dlg-settings">
-  <div class="inner">
-    <h2>الإعدادات</h2>
-    <p class="lead">المفتاح بيشتغل على جهازك بس ومش بيتبعت لأي حد غير جوجل.</p>
-    <input type="password" id="gem-key" placeholder="AIza..." autocomplete="off" />
-    <p class="small muted">تجيب مفتاح مجاني في دقيقة: افتح aistudio.google.com/apikey → سجّل دخول بجوجل → Create API key → انسخ المفتاح والصقه هنا.</p>
-    <div class="row end" style="margin-top:14px">
-      <button class="btn ghost" id="btn-key-clear">حذف المفتاح</button>
-      <button class="btn primary" id="btn-key-save">حفظ</button>
-    </div>
-  </div>
-</dialog>
 
 <script>
 (function(){
@@ -357,7 +343,6 @@ function readName(dv, u8, off, nameID) {
   }
   return '';
 }
-
 
 // shape.js — Arabic joining (Unicode Arabic Presentation Forms-B) + a small bidi.
 // Produces visual-order glyph clusters ready to draw in a PDF.
@@ -584,11 +569,9 @@ function wrapText(text, font, size, maxWidth) {
   return lines.length ? lines : [''];
 }
 
-
 // pdfgen.js — small PDF writer with embedded TrueType Arabic fonts (CIDFontType2 /
 // Identity-H + ToUnicode), RTL layout, boxes, tables, drawn mind maps, outline
 // bookmarks and a TOC with real page numbers. Runs in the browser and in node.
-
 
 
 
@@ -1179,7 +1162,6 @@ function utf16hex(str) {
   return out;
 }
 
-
 // memo-pdf.js — turns a Yalaa memo JSON into PDF flow blocks.
 function memoToBlocks(memo) {
   const book = memo.book || {};
@@ -1188,7 +1170,7 @@ function memoToBlocks(memo) {
   const app = memo.appendices || {};
   if ((memo.missingAppendices || []).length) {
     const sec = el('div', 'sec');
-    sec.appendChild(el('h2', null, 'ملاحق محتاجة مفتاح'));
+    sec.appendChild(el('h2', null, 'ملاحق محتاجة الخدمة'));
     const b = el('div', 'body');
     const n = el('div', 'note');
     n.appendChild(el('b', null, NO_KEY_TXT));
@@ -1258,7 +1240,7 @@ function memoToBlocks(memo) {
       blocks.push({ t: 'box', kind: 'note', title: 'ملاحظات على الأصل', lines: s.notes });
     }
     if ((s.missing || []).length) {
-      blocks.push({ t: 'box', kind: 'note', title: 'محتاج مفتاح Gemini (اختياري)', lines: ['الأجزاء دي بتتولد بمساعدة موديل: ' + s.missing.join(' · ') + '. الترجمة الحرفية فوق كاملة.'] });
+      blocks.push({ t: 'box', kind: 'note', title: 'محتاج خدمة الذكاء الاصطناعي', lines: ['الأجزاء دي بتتولد بمساعدة موديل: ' + s.missing.join(' · ') + '. الترجمة الحرفية فوق كاملة.'] });
     }
   });
 
@@ -1268,8 +1250,8 @@ function memoToBlocks(memo) {
   });
 
   if ((memo.missingAppendices || []).length) {
-    blocks.push({ t: 'h1', text: 'ملاحق محتاجة مفتاح', bookmarkTitle: 'ملاحق محتاجة مفتاح' });
-    blocks.push({ t: 'box', kind: 'note', title: 'محتاج مفتاح Gemini (اختياري)', lines: ['الملاحق دي بتتولد بمساعدة موديل: ' + memo.missingAppendices.join(' · ') + '.'] });
+    blocks.push({ t: 'h1', text: 'ملاحق محتاجة الخدمة', bookmarkTitle: 'ملاحق محتاجة الخدمة' });
+    blocks.push({ t: 'box', kind: 'note', title: 'محتاج خدمة الذكاء الاصطناعي', lines: ['الملاحق دي بتتولد بمساعدة موديل: ' + memo.missingAppendices.join(' · ') + '.'] });
   }
 
   return blocks;
@@ -1354,9 +1336,7 @@ function renderGlossary(list, blocks) {
   });
 }
 
-
 // app.js — Yalaa: PDF → bilingual study memo, entirely in the browser.
-
 
 
 
@@ -1844,10 +1824,9 @@ async function exportPdf() {
   }
 }
 
-/* ------------------------------ gemini -------------------------------- */
 /* ------------------- الترجمة المباشرة من غير مفتاح ------------------- */
 const GT_URL = 'https://translate.googleapis.com/translate_a/single';
-const NO_KEY_TXT = 'محتاج مفتاح Gemini (اختياري)';
+const NO_KEY_TXT = 'محتاج خدمة الذكاء الاصطناعي';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function splitSentences(text) {
@@ -1995,142 +1974,125 @@ async function translateDirect() {
   else toast('خلصت الترجمة: ' + done + ' جملة');
 }
 
-/* ------------------- مسار Gemini (متقدم، اختياري بمفتاح) ------------------- */
-const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
-let geminiModel = null;
+/* --------------- المسار الأساسي: سيرفر الـAI (مفتاح مخفي هناك) --------------- */
+/* عنوان السيرفر — السطر الوحيد اللي بيتغيّر لما يجهز الـWorker */
+const AI_ENDPOINT = 'https://yalaa-ai.example.workers.dev';
 
-async function callGeminiModel(key, model, prompt) {
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent';
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 8192 },
-    }),
-  });
-  if (!res.ok) {
-    const body = await res.text();
-    const err = new Error('Gemini ' + res.status);
-    err.status = res.status;
-    err.body = body;
-    throw err;
-  }
-  const data = await res.json();
-  const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
-  const txt = parts.map((x) => x.text || '').join('').replace(/^```json\s*/i, '').replace(/```\s*$/, '');
-  return JSON.parse(txt);
+function parseJsonLoose(txt) {
+  let t = String(txt || '').trim();
+  t = t.replace(/^```json\s*/i, '').replace(/^```\s*/, '').replace(/```\s*$/, '').trim();
+  try { return JSON.parse(t); } catch (e) {}
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a >= 0 && b > a) return JSON.parse(t.slice(a, b + 1));
+  throw new Error('رد غير مفهوم من السيرفر');
 }
 
-function geminiErrorText(e) {
+async function aiCall(text, timeoutMs) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs || 90000);
+  try {
+    const res = await fetch(AI_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text, targetLang: 'ar' }),
+      signal: ctrl.signal,
+    });
+    if (!res.ok) { const err = new Error('HTTP ' + res.status); err.status = res.status; throw err; }
+    const data = await res.json();
+    const out = data && (data.text || data.output || data.result || (data.candidates && ''));
+    if (!out) throw new Error('رد فاضي من السيرفر');
+    return String(out);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function aiErrorText(e) {
+  if (e && e.name === 'AbortError') return 'السيرفر اتأخر في الرد. جرّب تاني بعد شوية.';
   const st = e && e.status;
-  const b = (e && e.body) || '';
-  if (/API_KEY_INVALID|API key not valid|API key expired/i.test(b)) return 'المفتاح غلط أو مش مفعّل. راجع المفتاح من aistudio.google.com/apikey.';
-  if (st === 400) return 'الطلب مرفوض (400) — غالبًا المفتاح مش صح. راجع المفتاح في الإعدادات.';
-  if (st === 403) return 'المفتاح مش مسموح له (403). جرّب مفتاح تاني أو فعّل Generative Language API.';
-  if (st === 429) return 'الحصة خلصت (429). استنى شوية أو جرّب بكرة — المفتاح المجاني له حد يومي.';
-  if (st === 404) return 'الموديل مش متاح على المفتاح ده (404).';
-  if (st >= 500) return 'جوجل عندها مشكلة مؤقتة (' + st + '). جرّب تاني بعد شوية.';
-  return 'مشكلة في Gemini (' + (st || '؟') + ').';
+  if (st === 429) return 'الخدمة مشغولة دلوقتي (طلبات كتير). استنى دقيقة وجرّب تاني.';
+  if (st === 400 || st === 401 || st === 403) return 'السيرفر رفض الطلب (' + st + ').';
+  if (st >= 500) return 'السيرفر عنده مشكلة مؤقتة (' + st + ').';
+  return 'مش قادر أوصل للسيرفر (' + ((e && e.message) || 'خطأ') + ').';
 }
 
-async function callGemini(key, prompt) {
-  const order = geminiModel ? [geminiModel].concat(GEMINI_MODELS.filter((m) => m !== geminiModel)) : GEMINI_MODELS.slice();
-  let last = null;
-  for (const m of order) {
-    try {
-      const out = await callGeminiModel(key, m, prompt);
-      geminiModel = m;
-      return out;
-    } catch (e) {
-      last = e;
-      if (e.status === 404) continue;
-      throw new Error(geminiErrorText(e));
-    }
-  }
-  throw new Error(geminiErrorText(last));
-}
-
-const FONT_REGULAR = 'https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf';
-const FONT_BOLD = 'https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf';
-function getKey() { return localStorage.getItem('yalaa.gemini') || ''; }
-
-function promptForSection(section, text, mode) {
-  return `أنت مساعد متخصص في تحويل كتب المنهج الجامعي إلى مذكرة دراسية ثنائية اللغة.
-المطلوب منك تحويل النص التالي (القسم ${section.n} من الكتاب) إلى JSON فقط بدون أي كلام إضافي.
-${mode === 'explain' ? 'الشرح مبسط: اشرح الأفكار بالعربي، وترجم المصطلحات الأساسية فقط.' : 'ترجمة جملة بجملة كاملة: كل جملة من الأصل ولها ترجمة عربية كاملة أمينة. ممنوع التلخيص.'}
-
-القواعد:
-- ممنوع التلخيص وممنوع الشرح العام بدل الترجمة.
-- لو حاجة مش واضحة في الأصل اكتب "مش واضح في الأصل" بدل التخمين.
-- لو فيه خطأ في الأصل، اذكره في notes ولا تعدّل الترجمة على أساسه.
-- كل الحقول النصية بالعربية ما عدا orig وtitleOriginal.
-- أعد JSON بالشكل ده بالظبط:
-{"n":${section.n},"titleOriginal":"عنوان القسم كما في الأصل","titleArabic":"عنوان القسم بالعربي","paragraphs":[{"sentences":[{"orig":"الجملة الأصلية","ar":"ترجمتها","page":${section.startPage}}],"explanation":{"text":"شرح الفقرة","terms":[{"term":"","meaning":"","note":""}]}}],"terms":[{"term":"","meaning":"","note":""}],"notes":[],"exercises":[{"q":"","a":""}],"quickReview":[]}
-
-نص القسم:
-${text}`;
-}
-
-async function translateGemini() {
-  const key = getKey();
-  if (!key) { openSettings(); toast('المسار المتقدم ده محتاج مفتاح — الترجمة المباشرة مش محتاجة مفتاح'); return; }
+async function translateBook() {
   const doc = state.doc;
   if (!doc) return;
-  const mode = (document.querySelector('input[name=mode]:checked') || {}).value || 'sentence';
   const memo = ensureMemo();
   if (memo.needsKey) { memo.sections = []; memo.appendices = {}; }
   memo.needsKey = false;
   memo.missingAppendices = [];
+  const mode = (document.querySelector('input[name=mode]:checked') || {}).value || 'sentence';
+  memo.mode = mode;
   $('#translate-box').classList.remove('hidden');
   const errBox = $('#tr-error');
   errBox.classList.add('hidden');
+  errBox.textContent = '';
   state.stop = false;
-  const total = doc.sections.length;
+  const total = (doc.sections || []).length;
+  let engine = 'ai';
+  let aiFailed = false;
   for (const s of doc.sections) {
     if (state.stop) break;
     if (memo.sections.some((x) => x.n === s.n && (x.paragraphs || []).length)) continue;
     const text = doc.pages.filter((p) => p.n >= s.startPage && p.n <= s.endPage).map((p) => '[صفحة ' + p.n + ']\n' + p.text).join('\n\n').slice(0, 24000);
     $('#tr-label').textContent = 'القسم ' + s.n + ' من ' + total + ': ' + (s.titleOriginal || '');
-    try {
-      const js = await callGemini(key, promptForSection(s, text, mode));
-      js.n = s.n;
-      if (!js.titleOriginal) js.titleOriginal = s.titleOriginal;
-      memo.sections = memo.sections.filter((x) => x.n !== s.n).concat([js]).sort((a, b) => a.n - b.n);
-      memo.mode = mode;
-      await kvSet('memo', memo);
-      $('#tr-bar').style.width = ((memo.sections.length / total) * 100) + '%';
-      $('#tr-count').textContent = memo.sections.length + ' / ' + total;
-    } catch (e) {
-      errBox.textContent = e.message;
-      errBox.classList.remove('hidden');
-      toast(e.message);
-      break;
+    $('#tr-count').textContent = memo.sections.length + ' / ' + total;
+    if (engine === 'ai') {
+      try {
+        const out = await aiCall(promptForSection(s, text, mode));
+        const js = parseJsonLoose(out);
+        js.n = s.n;
+        if (!js.titleOriginal) js.titleOriginal = s.titleOriginal;
+        memo.sections = memo.sections.filter((x) => x.n !== s.n).concat([js]).sort((a, b) => a.n - b.n);
+        await kvSet('memo', memo);
+        $('#tr-bar').style.width = Math.round((memo.sections.length / total) * 100) + '%';
+        $('#tr-count').textContent = memo.sections.length + ' / ' + total;
+        continue;
+      } catch (e) {
+        aiFailed = true;
+        engine = 'direct';
+        errBox.textContent = 'السيرفر مش متاح دلوقتي (' + aiErrorText(e) + ') — بنكمل بترجمة مباشرة من غير سيرفر.';
+        errBox.classList.remove('hidden');
+      }
     }
+    break;
+  }
+  if (engine === 'direct') {
+    if (!memo.sections.length) { await translateDirect(); return; }
+    renderMemo();
+    show('memo');
+    errBox.classList.remove('hidden');
+    errBox.textContent = 'الأقسام اللي خلصت محفوظة. السيرفر وقع في النص — جرّب تاني بعد شوية.';
+    return;
   }
   await kvSet('memo', memo);
   if (!state.stop && memo.sections.length) {
     $('#tr-label').textContent = 'بنعمل الملاحق: جداول المقارنة والخرائط الذهنية وملخص ليلة الامتحان وأسئلة MCQ…';
+    $('#tr-count').textContent = '';
     try {
-      const app = await appendicesPass(key, memo);
-      memo.appendices = app;
+      memo.appendices = await appendicesPass(memo);
       await kvSet('memo', memo);
     } catch (e) {
-      errBox.textContent = 'الأقسام خلصت، بس الملاحق ما اتعملتش: ' + e.message + ' — تقدر تصدّر PDF عادي.';
+      errBox.textContent = 'الأقسام خلصت، بس الملاحق ما اتعملتش (' + aiErrorText(e) + '). تقدر تصدّر PDF عادي.';
       errBox.classList.remove('hidden');
+      memo.missingAppendices = ['جداول المقارنة', 'الخرائط الذهنية', 'ملخص ليلة الامتحان', 'أسئلة MCQ', 'القاموس الأبجدي'];
+      await kvSet('memo', memo);
     }
   }
   renderMemo();
   show('memo');
+  if (!aiFailed && !state.stop) toast('خلصت المذكرة: ' + memo.sections.length + ' قسم');
 }
 
-async function appendicesPass(key, memo) {
+async function appendicesPass(memo) {
   const outline = (memo.sections || []).map((s) => 'القسم ' + s.n + ': ' + (s.titleOriginal || '') + ' / ' + (s.titleArabic || '') + '\n' + ((s.quickReview || []).join(' | ')) + '\n' + ((s.terms || []).map((t) => t.term + '=' + t.meaning).join(', '))).join('\n').slice(0, 18000);
   const prompt = 'أنت مساعد دراسي. عندك ملخص أقسام كتاب منهج جامعي. اعمل ملاحق المذكرة بالعربي في JSON فقط بدون أي كلام إضافي.\n' +
     'أعد الشكل ده بالظبط: {"comparisons":[{"title":"","columns":["",""],"rows":[["",""]]}],"mindmaps":[{"title":"","center":"","branches":[{"label":"","leaves":[""]}]}],"quickReview":[{"section":"","items":[""]}],"examNight":{"title":"","items":[""]},"mcq":[{"q":"","options":["أ","ب","ج","د"],"answer":0,"explain":""}],"glossary":[{"term":"","meaning":""}]}\n' +
-    'اعمل 2 جداول مقارنة على الأقل، وخريطة ذهنية لكل قسم رئيسي، و10 أسئلة MCQ على الأقل، وقاموس مصطلحات أبجدي.\n\n' + outline;
-  const js = await callGemini(key, prompt);
-  const out = {
+    'اعمل جدولين مقارنة على الأقل، وخريطة ذهنية لكل قسم رئيسي، و10 أسئلة MCQ على الأقل، وقاموس مصطلحات أبجدي.\n\n' + outline;
+  const js = parseJsonLoose(await aiCall(prompt));
+  return {
     comparisons: js.comparisons || [],
     mindmaps: js.mindmaps || [],
     quickReview: js.quickReview || [],
@@ -2138,28 +2100,12 @@ async function appendicesPass(key, memo) {
     mcq: js.mcq || [],
     glossary: js.glossary || [],
   };
-  return out;
 }
 
 /* ------------------------------ wiring -------------------------------- */
 async function saveDoc() { await kvSet('doc', state.doc); }
 
-function openSettings() {
-  const d = $('#dlg-settings');
-  $('#gem-key').value = getKey();
-  if (d.showModal) d.showModal();
-}
-
 function init() {
-  $('#btn-settings').addEventListener('click', openSettings);
-  $('#btn-key-save').addEventListener('click', () => {
-    const v = $('#gem-key').value.trim();
-    if (v) localStorage.setItem('yalaa.gemini', v); else localStorage.removeItem('yalaa.gemini');
-    $('#dlg-settings').close();
-    toast('تم حفظ المفتاح');
-  });
-  $('#btn-key-clear').addEventListener('click', () => { localStorage.removeItem('yalaa.gemini'); $('#gem-key').value = ''; toast('تم حذف المفتاح'); });
-
   const drop = $('#drop'), fileInput = $('#file');
   drop.addEventListener('click', () => fileInput.click());
   drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
@@ -2191,8 +2137,7 @@ function init() {
       toast('تم استيراد المذكرة');
     } catch (err) { toast('ملف غير صالح: ' + err.message); }
   });
-  $('#btn-translate').addEventListener('click', translateGemini);
-  $('#btn-direct').addEventListener('click', translateDirect);
+  $('#btn-translate').addEventListener('click', translateBook);
   $('#btn-stop').addEventListener('click', () => { state.stop = true; toast('هيتوقف بعد الجملة الحالية'); });
   $('#btn-resume').addEventListener('click', translateDirect);
   $('#btn-export-pdf').addEventListener('click', exportPdf);
