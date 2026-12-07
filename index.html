@@ -1995,6 +1995,8 @@ async function translateDirect() {
 /* --------------- المسار الأساسي: سيرفر الـAI (مفتاح مخفي هناك) --------------- */
 /* عنوان السيرفر — السطر الوحيد اللي بيتغيّر لما يجهز الـWorker */
 const AI_ENDPOINT = 'https://yalaa-ai.example.workers.dev';
+const FONT_REGULAR = 'https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf';
+const FONT_BOLD = 'https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf';
 
 function parseJsonLoose(txt) {
   let t = String(txt || '').trim();
