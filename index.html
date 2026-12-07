@@ -872,7 +872,7 @@ async function renderBlocks(blocks, fonts, tocPagesResolver) {
         bookmarks.push({ level: 1, title: b.bookmarkTitle || b.text, page: L.page.index, y: L.y });
         L.y += 8;
         L.paragraph(b.text, { font: fonts.bold, size: 18, color: COLORS.accent, leading: 1.45 });
-        if (b.sub) L.paragraph(b.sub, { font: fonts.bold, size: 12.5, color: COLORS.muted, dir: 'ltr', leading: 1.4 });
+        if (b.sub) L.paragraph(b.sub, { font: fonts.bold, size: 12.5, color: COLORS.muted, dir: 'rtl', leading: 1.4 });
         L.y += 4;
         L.fillColor(COLORS.accent);
         L.page.ops.push(`${pdfNum(M.left)} ${pdfNum(A4.h - L.y)} ${pdfNum(CONTENT_W)} 2.5 re f`);
