@@ -1049,7 +1049,8 @@ async function renderBlocks(blocks, fonts, tocPagesResolver) {
           L.rect(p.x - bw / 2, p.y - 12, bw, 24, COLORS.accentSoft, COLORS.accent);
           L.drawLine(label, p.x - bw / 2, p.y - 4, { font: fonts.bold, size: 9.5, color: COLORS.accent, align: 'center', maxW: bw });
           const kids = (p.br.children || p.br.leaves || []).slice(0, 4);
-          const dir = p.x >= cx ? 1 : -1;
+          let dir = p.x >= cx ? 1 : -1;
+          if (dir < 0 && p.x - bw / 2 - 130 < M.left) dir = 1;
           kids.forEach((k, ki) => {
             const ky = p.y - 4 + ki * 12;
             const x0 = p.x + dir * (bw / 2);
