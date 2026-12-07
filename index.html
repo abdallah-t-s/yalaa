@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>يلااا — مذكرة دراسية ثنائية اللغة</title>
+<meta name="description" content="حوّل كتاب المنهج الجامعي PDF إلى مذكرة دراسية ثنائية اللغة: النص الأصلي + الترجمة العربية الكاملة." />
+<meta name="theme-color" content="#0f6f68" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<style>
+:root{
+  --ink:#12141a; --muted:#5c6472; --line:#dfe3ea; --bg:#f6f7f9; --card:#fff;
+  --accent:#0f6f68; --accent-soft:#eef7f5; --note:#fff6ea; --warn:#b4471f;
+  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Noto Naskh Arabic",system-ui,-apple-system,"Tahoma",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75; -webkit-text-size-adjust:100%;
+}
+a{color:var(--accent)}
+header{
+  position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.bar{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.brand{font-weight:700;font-size:17px}
+.brand small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);line-height:1.2}
+.spacer{flex:1}
+.btn{
+  appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:9px 14px;border-radius:11px;font:inherit;font-size:14px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn:hover{border-color:#c7ced9}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:9px}
+main{max-width:880px;margin:0 auto;padding:18px 16px 90px}
+.steps{display:flex;gap:6px;margin:4px 0 18px;font-size:12.5px;flex-wrap:wrap}
+.step{padding:5px 10px;border-radius:999px;background:#eceff4;color:var(--muted)}
+.step.active{background:var(--accent-soft);color:var(--accent);font-weight:600;border:1px solid #cfe6e1}
+.step.done{background:#eaf6ec;color:#2f7d43}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+h1{font-size:20px;margin:0 0 6px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:16px 0 8px;color:var(--accent)}
+p.lead{margin:0 0 14px;color:var(--muted);font-size:14px}
+.drop{
+  border:2px dashed #c8d2df;border-radius:var(--radius);padding:30px 18px;text-align:center;
+  background:#fbfcfe;cursor:pointer;transition:.15s;
+}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop b{display:block;font-size:15px;margin-bottom:4px}
+.drop span{color:var(--muted);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#eef1f6;font-size:12px;color:var(--muted)}
+.pill.ok{background:#eaf6ec;color:#2f7d43}
+.pill.warn{background:#fdeee6;color:var(--warn)}
+.progress{height:8px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:right;vertical-align:top}
+th{background:#f1f5f4;font-weight:600;color:#264}
+input[type=text],input[type=number],input[type=password],textarea,select{
+  font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%;
+}
+input[type=number]{width:90px}
+label.opt{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:11px;cursor:pointer;margin-bottom:8px}
+label.opt input{margin-top:5px}
+label.opt b{font-size:14px}
+label.opt small{display:block;color:var(--muted);font-size:12.5px}
+.hidden{display:none !important}
+/* memo */
+.sec{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.sec > h2{margin:0;padding:14px 16px;background:var(--accent-soft);color:var(--accent);font-size:15.5px;border-bottom:1px solid #d5e8e4;line-height:1.6}
+.sec .body{padding:14px 16px}
+.sec .sub{font-size:12px;color:var(--muted);direction:ltr;text-align:left;margin-top:2px}
+.sent{border:1px solid var(--line);border-radius:11px;margin:0 0 10px;overflow:hidden;background:#fcfdfe}
+.sent .orig{padding:9px 12px;direction:ltr;text-align:left;font-size:13px;color:var(--muted);border-bottom:1px dashed var(--line);background:#fafbfc}
+.sent .ar{padding:10px 12px;font-size:15px}
+.sent .pg{float:left;font-size:10.5px;color:#9aa3b2;padding:2px 6px}
+.explain{background:var(--accent-soft);border-right:4px solid var(--accent);border-radius:10px;padding:11px 13px;margin:10px 0;font-size:14px}
+.explain b{color:var(--accent);display:block;margin-bottom:4px;font-size:13px}
+.note{background:var(--note);border-right:4px solid #d98324;border-radius:10px;padding:11px 13px;margin:10px 0;font-size:13.5px}
+.note b{display:block;margin-bottom:4px;color:#8a4a10;font-size:13px}
+.tbl{margin:10px 0;overflow-x:auto}
+.tbl table{font-size:13px}
+.mindmap{background:#fbfcfd;border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0;text-align:center}
+.mindmap svg{max-width:100%;height:auto}
+.tag{font-size:11px;color:var(--muted);background:#f0f2f6;border-radius:6px;padding:1px 6px}
+dialog{border:none;border-radius:16px;padding:0;max-width:440px;width:92%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog .inner{padding:18px}
+dialog::backdrop{background:rgba(15,20,30,.45)}
+footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:12px;text-align:center}
+.toast{position:fixed;inset-inline:0;bottom:18px;display:flex;justify-content:center;pointer-events:none;z-index:50}
+.toast div{background:#12141a;color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s}
+.toast.show div{opacity:1;transform:none}
+@media(max-width:560px){
+  .bar{padding:9px 12px}
+  main{padding:14px 12px 80px}
+  .card{padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo">ي</div>
+    <div class="brand">يلااا <small>مذكرة دراسية ثنائية اللغة</small></div>
+    <div class="spacer"></div>
+    <button class="btn ghost sm" id="btn-settings">الإعدادات</button>
+  </div>
+</header>
+
+<main>
+  <div class="steps" id="steps">
+    <span class="step" data-s="upload">1 · الكتاب</span>
+    <span class="step" data-s="scan">2 · القراءة</span>
+    <span class="step" data-s="plan">3 · الفهرس والخطة</span>
+    <span class="step" data-s="memo">4 · المذكرة</span>
+  </div>
+
+  <!-- 1: upload -->
+  <section id="screen-upload">
+    <div class="card">
+      <h1>ارفع كتاب المنهج (PDF)</h1>
+      <p class="lead">يقرأ البرنامج كل صفحة من أول الكتاب لآخره ويستخرج النص، ويقول لك الصفحات اللي مش مقروءة قبل أي معالجة. مفيش تلخيص ومفيش صفحة ناقصة.</p>
+      <div class="drop" id="drop">
+        <b>اضغط لاختيار ملف PDF</b>
+        <span>أو اسحب الملف هنا · يشتغل كله على جهازك، الملف مبيترفعش لأي سيرفر</span>
+        <input type="file" id="file" accept="application/pdf,.pdf" class="hidden" />
+      </div>
+      <div id="upload-status" class="hidden" style="margin-top:14px">
+        <div class="row"><span id="up-label" class="small muted">جاري القراءة…</span><div class="spacer"></div><span id="up-count" class="small muted"></span></div>
+        <div class="progress"><i id="up-bar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2: scan report -->
+  <section id="screen-scan" class="hidden">
+    <div class="card">
+      <h1>نتيجة قراءة الكتاب</h1>
+      <div id="scan-summary"></div>
+      <div id="scan-unreadable"></div>
+      <div class="row end" style="margin-top:14px">
+        <button class="btn" id="btn-restart">كتاب تاني</button>
+        <button class="btn primary" id="btn-to-plan">الفهرس والخطة ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: plan -->
+  <section id="screen-plan" class="hidden">
+    <div class="card">
+      <h1>فهرس الأقسام والخطة</h1>
+      <p class="lead" id="plan-lead"></p>
+      <div class="tbl"><table id="plan-table"></table></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn sm" id="btn-add-section">+ قسم</button>
+        <span class="small muted">عدّل بداية أي قسم لو الفهرس مش مضبوط</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>سؤال واحد قبل التنفيذ</h2>
+      <p class="lead">تحب الشرح يكون إزاي؟</p>
+      <label class="opt"><input type="radio" name="mode" value="sentence" checked>
+        <span><b>ترجمة جملة بجملة كاملة</b><small>كل جملة من الأصل في مربع وتحتها ترجمتها العربية الكاملة، مع شرح ومصطلحات.</small></span></label>
+      <label class="opt"><input type="radio" name="mode" value="explain">
+        <span><b>شرح مبسط</b><small>شرح مبسط للأفكار مع ترجمة المصطلحات الأساسية، من غير ترجمة كل جملة.</small></span></label>
+    </div>
+
+    <div class="card">
+      <h2>هات المذكرة</h2>
+      <p class="lead">طريقتين: استورد ملف مذكرة JSON جاهز، أو حط مفتاح Gemini مجاني والبرنامج يترجم صفحة صفحة.</p>
+      <div class="row">
+        <button class="btn primary" id="btn-import">استيراد مذكرة JSON</button>
+        <input type="file" id="memo-file" accept="application/json,.json" class="hidden" />
+        <button class="btn" id="btn-translate">ترجمة بمفتاح Gemini</button>
+      </div>
+      <div id="translate-box" class="hidden" style="margin-top:12px">
+        <div class="row"><span id="tr-label" class="small muted">جاري الترجمة…</span><div class="spacer"></div><span id="tr-count" class="small muted"></span></div>
+        <div class="progress"><i id="tr-bar"></i></div>
+        <div class="row" style="margin-top:6px"><button class="btn sm" id="btn-resume">إكمال من آخر صفحة</button><button class="btn sm ghost" id="btn-stop">إيقاف</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4: memo -->
+  <section id="screen-memo" class="hidden">
+    <div class="card">
+      <div class="row">
+        <div>
+          <h1 id="memo-title" style="margin:0">المذكرة</h1>
+          <div class="small muted" id="memo-meta"></div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn" id="btn-export-json">تصدير JSON</button>
+        <button class="btn primary" id="btn-export-pdf">تصدير PDF</button>
+      </div>
+      <div id="pdf-status" class="small muted hidden" style="margin-top:8px"></div>
+    </div>
+    <div id="memo-body"></div>
+    <div class="row end"><button class="btn" id="btn-back-plan">رجوع للخطة</button></div>
+  </section>
+</main>
+
+<footer>يلااا — يشتغل على جهازك بالكامل. الملفات محفوظة في المتصفح، مفيش سيرفر ومفيش حساب.</footer>
+<div class="toast" id="toast"><div></div></div>
+
+<dialog id="dlg-settings">
+  <div class="inner">
+    <h2>الإعدادات</h2>
+    <p class="lead">مفتاح Gemini (اختياري) بيتحفظ على جهازك بس، وبيستخدم للترجمة والشرح.</p>
+    <input type="password" id="gem-key" placeholder="AIza..." autocomplete="off" />
+    <p class="small muted">تجيب مفتاح مجاني من Google AI Studio (aistudio.google.com/apikey).</p>
+    <div class="row end" style="margin-top:14px">
+      <button class="btn ghost" id="btn-key-clear">حذف المفتاح</button>
+      <button class="btn primary" id="btn-key-save">حفظ</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+// ttf.js — minimal TrueType parser: cmap, hmtx, head, hhea, post.
+// Works in browser (Uint8Array) and node.
+
+function parseFont(buf) {
+  const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  const tag = (o) => String.fromCharCode(u8[o], u8[o + 1], u8[o + 2], u8[o + 3]);
+  if (tag(0) === 'OTTO') throw new Error('CFF fonts not supported, use TrueType');
+  const numTables = dv.getUint16(4);
+  const tables = {};
+  for (let i = 0; i < numTables; i++) {
+    const rec = 12 + i * 16;
+    tables[tag(rec)] = { off: dv.getUint32(rec + 8), len: dv.getUint32(rec + 12) };
+  }
+  const need = ['head', 'hhea', 'maxp', 'hmtx', 'cmap'];
+  for (const n of need) if (!tables[n]) throw new Error('missing table ' + n);
+
+  const head = tables.head.off;
+  const unitsPerEm = dv.getUint16(head + 18);
+  const xMin = dv.getInt16(head + 36), yMin = dv.getInt16(head + 38);
+  const xMax = dv.getInt16(head + 40), yMax = dv.getInt16(head + 42);
+
+  const hhea = tables.hhea.off;
+  const ascender = dv.getInt16(hhea + 4), descender = dv.getInt16(hhea + 6);
+  const numHMetrics = dv.getUint16(hhea + 34);
+
+  const numGlyphs = dv.getUint16(tables.maxp.off + 4);
+
+  // hmtx
+  const widths = new Uint16Array(numGlyphs);
+  const hm = tables.hmtx.off;
+  let last = 0;
+  for (let g = 0; g < numGlyphs; g++) {
+    if (g < numHMetrics) {
+      last = dv.getUint16(hm + g * 4);
+      widths[g] = last;
+    } else {
+      widths[g] = last;
+    }
+  }
+
+  // cmap: prefer (3,10) format 12, else (3,1) format 4
+  const cm = tables.cmap.off;
+  const nSub = dv.getUint16(cm + 2);
+  let best = null;
+  for (let i = 0; i < nSub; i++) {
+    const rec = cm + 4 + i * 8;
+    const pid = dv.getUint16(rec), eid = dv.getUint16(rec + 2), off = dv.getUint32(rec + 4);
+    const fmt = dv.getUint16(cm + off);
+    const score = (pid === 3 && eid === 10 && fmt === 12) ? 3 : (pid === 3 && eid === 1 && fmt === 4) ? 2 : (pid === 0 && fmt === 4) ? 1 : 0;
+    if (!best || score > best.score) best = { off: cm + off, fmt, score };
+  }
+  if (!best) throw new Error('no usable cmap');
+  const cmap = new Map();
+  if (best.fmt === 12) {
+    const o = best.off;
+    const nGroups = dv.getUint32(o + 12);
+    for (let i = 0; i < nGroups; i++) {
+      const g = o + 16 + i * 12;
+      const s = dv.getUint32(g), e = dv.getUint32(g + 4), sg = dv.getUint32(g + 8);
+      if (e - s > 0x20000) continue;
+      for (let c = s; c <= e; c++) cmap.set(c, sg + (c - s));
+    }
+  } else {
+    const o = best.off;
+    const segX2 = dv.getUint16(o + 6);
+    const seg = segX2 / 2;
+    const endO = o + 14, startO = endO + segX2 + 2, deltaO = startO + segX2, rangeO = deltaO + segX2;
+    for (let i = 0; i < seg; i++) {
+      const end = dv.getUint16(endO + i * 2), start = dv.getUint16(startO + i * 2);
+      const delta = dv.getInt16(deltaO + i * 2), ro = dv.getUint16(rangeO + i * 2);
+      if (start === 0xffff) continue;
+      for (let c = start; c <= end; c++) {
+        let g;
+        if (ro === 0) g = (c + delta) & 0xffff;
+        else {
+          const gi = rangeO + i * 2 + ro + (c - start) * 2;
+          if (gi + 1 >= u8.length) continue;
+          g = dv.getUint16(gi);
+          if (g !== 0) g = (g + delta) & 0xffff;
+        }
+        if (g) cmap.set(c, g);
+      }
+    }
+  }
+
+  let italicAngle = 0, postName = '';
+  if (tables.post) {
+    const po = tables.post.off;
+    italicAngle = dv.getInt32(po + 4) / 65536;
+  }
+  if (tables.name) {
+    try { postName = readName(dv, u8, tables.name.off, 6) || readName(dv, u8, tables.name.off, 4) || ''; } catch (e) {}
+  }
+
+  return {
+    bytes: u8,
+    unitsPerEm, ascender, descender, bbox: [xMin, yMin, xMax, yMax],
+    numGlyphs, widths, cmap, italicAngle, postName,
+    gidFor(cp) { return cmap.get(cp) || 0; },
+    advance(gid) { return widths[gid] || 0; },
+  };
+}
+
+function readName(dv, u8, off, nameID) {
+  const count = dv.getUint16(off + 2);
+  const strOff = dv.getUint16(off + 4);
+  for (let i = 0; i < count; i++) {
+    const r = off + 6 + i * 12;
+    const pid = dv.getUint16(r), eid = dv.getUint16(r + 2), lid = dv.getUint16(r + 4), nid = dv.getUint16(r + 6);
+    const len = dv.getUint16(r + 8), o = dv.getUint16(r + 10);
+    if (nid !== nameID) continue;
+    if (!(pid === 3 && (eid === 1 || eid === 0))) continue;
+    const start = off + strOff + o;
+    let s = '';
+    for (let k = 0; k < len; k += 2) s += String.fromCharCode(dv.getUint16(start + k));
+    return s;
+  }
+  return '';
+}
+
+
+// shape.js — Arabic joining (Unicode Arabic Presentation Forms-B) + a small bidi.
+// Produces visual-order glyph clusters ready to draw in a PDF.
+
+// joining: D = dual, R = right-joining (connects to previous only), U = non-joining
+const JOIN = {};
+const FORMS = {}; // cp -> [iso, fin, init, med]  (0 = unavailable)
+
+function reg(cp, join, iso, fin, init, med) {
+  JOIN[cp] = join;
+  FORMS[cp] = [iso || 0, fin || 0, init || 0, med || 0];
+}
+// non-joining
+reg(0x0621, 'U', 0xFE80, 0xFE80, 0, 0);
+// right-joining
+reg(0x0622, 'R', 0xFE81, 0xFE82, 0, 0);
+reg(0x0623, 'R', 0xFE83, 0xFE84, 0, 0);
+reg(0x0624, 'R', 0xFE85, 0xFE86, 0, 0);
+reg(0x0625, 'R', 0xFE87, 0xFE88, 0, 0);
+reg(0x0627, 'R', 0xFE8D, 0xFE8E, 0, 0);
+reg(0x0629, 'R', 0xFE93, 0xFE94, 0, 0);
+reg(0x062F, 'R', 0xFEA9, 0xFEAA, 0, 0);
+reg(0x0630, 'R', 0xFEAB, 0xFEAC, 0, 0);
+reg(0x0631, 'R', 0xFEAD, 0xFEAE, 0, 0);
+reg(0x0632, 'R', 0xFEAF, 0xFEB0, 0, 0);
+reg(0x0648, 'R', 0xFEED, 0xFEEE, 0, 0);
+reg(0x0649, 'R', 0xFEEF, 0xFEF0, 0, 0);
+reg(0x0671, 'R', 0xFE8D, 0xFE8E, 0, 0); // alef wasla -> alef
+reg(0x06C0, 'R', 0xFBA4, 0xFBA5, 0, 0);
+// dual-joining
+reg(0x0626, 'D', 0xFE89, 0xFE8A, 0xFE8B, 0xFE8C);
+reg(0x0628, 'D', 0xFE8F, 0xFE90, 0xFE91, 0xFE92);
+reg(0x062A, 'D', 0xFE95, 0xFE96, 0xFE97, 0xFE98);
+reg(0x062B, 'D', 0xFE99, 0xFE9A, 0xFE9B, 0xFE9C);
+reg(0x062C, 'D', 0xFE9D, 0xFE9E, 0xFE9F, 0xFEA0);
+reg(0x062D, 'D', 0xFEA1, 0xFEA2, 0xFEA3, 0xFEA4);
+reg(0x062E, 'D', 0xFEA5, 0xFEA6, 0xFEA7, 0xFEA8);
+reg(0x0633, 'D', 0xFEB1, 0xFEB2, 0xFEB3, 0xFEB4);
+reg(0x0634, 'D', 0xFEB5, 0xFEB6, 0xFEB7, 0xFEB8);
+reg(0x0635, 'D', 0xFEB9, 0xFEBA, 0xFEBB, 0xFEBC);
+reg(0x0636, 'D', 0xFEBD, 0xFEBE, 0xFEBF, 0xFEC0);
+reg(0x0637, 'D', 0xFEC1, 0xFEC2, 0xFEC3, 0xFEC4);
+reg(0x0638, 'D', 0xFEC5, 0xFEC6, 0xFEC7, 0xFEC8);
+reg(0x0639, 'D', 0xFEC9, 0xFECA, 0xFECB, 0xFECC);
+reg(0x063A, 'D', 0xFECD, 0xFECE, 0xFECF, 0xFED0);
+reg(0x0641, 'D', 0xFED1, 0xFED2, 0xFED3, 0xFED4);
+reg(0x0642, 'D', 0xFED5, 0xFED6, 0xFED7, 0xFED8);
+reg(0x0643, 'D', 0xFED9, 0xFEDA, 0xFEDB, 0xFEDC);
+reg(0x0644, 'D', 0xFEDD, 0xFEDE, 0xFEDF, 0xFEE0);
+reg(0x0645, 'D', 0xFEE1, 0xFEE2, 0xFEE3, 0xFEE4);
+reg(0x0646, 'D', 0xFEE5, 0xFEE6, 0xFEE7, 0xFEE8);
+reg(0x0647, 'D', 0xFEE9, 0xFEEA, 0xFEEB, 0xFEEC);
+reg(0x064A, 'D', 0xFEF1, 0xFEF2, 0xFEF3, 0xFEF4);
+// persian/urdu common (approximate to arabic forms where own forms are absent)
+reg(0x06A9, 'D', 0xFB8E, 0xFB8F, 0xFB90, 0xFB91);
+reg(0x06CC, 'D', 0xFEF1, 0xFEF2, 0xFEF3, 0xFEF4);
+reg(0x06D2, 'R', 0xFBAE, 0xFBAF, 0, 0);
+reg(0x06C1, 'D', 0xFBA6, 0xFBA7, 0xFBA8, 0xFBA9);
+// lam-alef ligatures: key = alef cp
+const LAM_ALEF = {
+  0x0622: [0xFEF5, 0xFEF6],
+  0x0623: [0xFEF7, 0xFEF8],
+  0x0625: [0xFEF9, 0xFEFA],
+  0x0627: [0xFEFB, 0xFEFC],
+};
+
+const TATWEEL = 0x0640;
+
+function isArabicCp(cp) {
+  return (cp >= 0x0600 && cp <= 0x06FF) || (cp >= 0x0750 && cp <= 0x077F) || (cp >= 0xFB50 && cp <= 0xFEFF) || cp === 0x200C || cp === 0x200D;
+}
+function isMark(cp) {
+  return (cp >= 0x064B && cp <= 0x065F) || cp === 0x0670 || (cp >= 0x06D6 && cp <= 0x06ED) || (cp >= 0x0610 && cp <= 0x061A) || cp === 0x0653 || (cp >= 0x08D3 && cp <= 0x08FF) || cp === 0x200C || cp === 0x200D;
+}
+function isDigit(cp) { return (cp >= 0x30 && cp <= 0x39) || (cp >= 0x0660 && cp <= 0x0669) || (cp >= 0x06F0 && cp <= 0x06F9); }
+function isLatinLetter(cp) {
+  return (cp >= 0x41 && cp <= 0x5A) || (cp >= 0x61 && cp <= 0x7A) || (cp >= 0xC0 && cp <= 0x24F) || (cp >= 0x1E00 && cp <= 0x1EFF) || (cp >= 0x370 && cp <= 0x3FF) || (cp >= 0x400 && cp <= 0x4FF);
+}
+function isNeutral(cp) {
+  if (cp === 0x20 || cp === 0x09 || cp === 0x0A || cp === 0x0D) return true;
+  if (isDigit(cp)) return false;
+  if (isArabicCp(cp) || isLatinLetter(cp)) return false;
+  // punctuation, brackets, symbols are neutral
+  return true;
+}
+
+// Arabic shaping of one logical run. Returns clusters [{cps:[...], src:'...'}] in logical order.
+function shapeArabicRun(chars) {
+  const out = [];
+  const isJoinable = (cp) => JOIN[cp] !== undefined;
+  for (let i = 0; i < chars.length; i++) {
+    const cp = chars[i];
+    if (isMark(cp)) {
+      // attach to previous cluster (transparent for joining)
+      if (out.length) out[out.length - 1].cps.push(cp);
+      continue;
+    }
+    if (JOIN[cp] === undefined) {
+      out.push({ cps: [cp], src: String.fromCodePoint(cp) });
+      continue;
+    }
+    // find prev joinable (skipping marks)
+    let p = i - 1; while (p >= 0 && isMark(chars[p])) p--;
+    let n = i + 1; while (n < chars.length && isMark(chars[n])) n++;
+    const prevCanJoinFwd = p >= 0 && (JOIN[chars[p]] === 'D' || JOIN[chars[p]] === 'R' || chars[p] === TATWEEL);
+    const nextCanJoinBack = n < chars.length && (JOIN[chars[n]] === 'D' || JOIN[chars[n]] === 'R' || chars[n] === TATWEEL);
+    // lam + alef: drawn as two glyphs (lam in its joining form + alef final) so the
+    // extracted text keeps one character per glyph.
+    if (false && cp === 0x0644 && n < chars.length && LAM_ALEF[chars[n]]) {
+      const lig = LAM_ALEF[chars[n]][prevCanJoinFwd ? 1 : 0];
+      const cluster = { cps: [lig], src: 'لا' + String.fromCodePoint(chars[n]).slice(1) };
+      cluster.src = 'لا';
+      out.push(cluster);
+      i = n; // consumed alef
+      // pull following marks
+      let m = i + 1;
+      while (m < chars.length && isMark(chars[m])) { cluster.cps.push(chars[m]); m++; }
+      i = m - 1;
+      continue;
+    }
+    const f = FORMS[cp];
+    let form;
+    if (prevCanJoinFwd && nextCanJoinBack && f[3]) form = f[3];
+    else if (prevCanJoinFwd && f[1]) form = f[1];
+    else if (nextCanJoinBack && f[2]) form = f[2];
+    else form = f[0];
+    out.push({ cps: [form || cp], src: String.fromCodePoint(cp) });
+  }
+  return out;
+}
+
+// Split text into direction runs. Returns array of {dir:'rtl'|'ltr', text}.
+function bidiRuns(text) {
+  const chars = Array.from(text);
+  const cls = chars.map((ch) => {
+    const cp = ch.codePointAt(0);
+    if (isMark(cp) || cp === 0x200E || cp === 0x200F) return 'N';
+    if (isArabicCp(cp)) return 'R';
+    if (isDigit(cp)) return 'L'; // numbers read left-to-right
+    if (isLatinLetter(cp)) return 'L';
+    return 'N';
+  });
+  // base direction: first strong
+  let base = 'ltr';
+  for (const c of cls) { if (c === 'R') { base = 'rtl'; break; } if (c === 'L') { base = 'ltr'; break; } }
+  // resolve neutrals: between same class -> that class; else base
+  const res = cls.slice();
+  for (let i = 0; i < res.length; i++) {
+    if (res[i] !== 'N') continue;
+    let j = i; while (j < res.length && res[j] === 'N') j++;
+    const before = i > 0 ? res[i - 1] : base;
+    const after = j < res.length ? cls[j] : base;
+    const fill = (before === after) ? before : (before === 'L' || after === 'L') ? (before === 'L' && after === 'L' ? 'L' : base) : base;
+    for (let k = i; k < j; k++) res[k] = fill;
+    i = j - 1;
+  }
+  const runs = [];
+  let cur = null;
+  for (let i = 0; i < chars.length; i++) {
+    const d = res[i] === 'R' ? 'rtl' : 'ltr';
+    if (!cur || cur.dir !== d) { cur = { dir: d, text: '' }; runs.push(cur); }
+    cur.text += chars[i];
+  }
+  return { base, runs };
+}
+
+// Shape a line of text into visual-order glyph clusters.
+// Returns { glyphs:[{cp, src}], width (in font units), base }
+function shapeLine(text, font) {
+  const { base, runs } = bidiRuns(text);
+  const visual = [];
+  const ordered = base === 'rtl' ? runs.slice().reverse() : runs;
+  for (const run of ordered) {
+    if (run.dir === 'rtl') {
+      const cps = Array.from(run.text, (c) => c.codePointAt(0));
+      let lead = 0, trail = 0;
+      const sp = (c) => c === 0x20 || c === 0x09;
+      while (lead < cps.length && sp(cps[lead])) lead++;
+      while (trail < cps.length - lead && sp(cps[cps.length - 1 - trail])) trail++;
+      const core = cps.slice(lead, cps.length - trail);
+      // trailing spaces sit at the visual left of the run, leading spaces at its right
+      for (let i = 0; i < trail; i++) visual.push({ cps: [0x20], src: ' ' });
+      const clusters = shapeArabicRun(core);
+      for (let i = clusters.length - 1; i >= 0; i--) visual.push(clusters[i]);
+      for (let i = 0; i < lead; i++) visual.push({ cps: [0x20], src: ' ' });
+    } else {
+      for (const ch of Array.from(run.text)) {
+        const cp = ch.codePointAt(0);
+        visual.push({ cps: [cp], src: ch });
+      }
+    }
+  }
+  // map to gids + advances
+  const glyphs = [];
+  let width = 0;
+  for (const c of visual) {
+    for (let k = 0; k < c.cps.length; k++) {
+      const cp = c.cps[k];
+      const gid = font.gidFor(cp) || font.gidFor(k === 0 ? cp : cp);
+      const adv = font.advance(gid);
+      glyphs.push({ gid, cp, adv, src: k === 0 ? c.src : '', zero: k > 0 });
+      if (k === 0) width += adv;
+    }
+  }
+  return { glyphs, width, base };
+}
+
+// Measure a string in points at given size.
+function measureText(text, font, size) {
+  return shapeLine(text, font).width * size / font.unitsPerEm;
+}
+
+// Greedy wrap; returns array of strings.
+function wrapText(text, font, size, maxWidth) {
+  const words = String(text).split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const t = cur ? cur + ' ' + w : w;
+    if (measureText(t, font, size) <= maxWidth || !cur) cur = t;
+    else { lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  return lines.length ? lines : [''];
+}
+
+
+// pdfgen.js — small PDF writer with embedded TrueType Arabic fonts (CIDFontType2 /
+// Identity-H + ToUnicode), RTL layout, boxes, tables, drawn mind maps, outline
+// bookmarks and a TOC with real page numbers. Runs in the browser and in node.
+
+
+
+
+const A4 = { w: 595.276, h: 841.89 };
+const M = { left: 48, right: 48, top: 56, bottom: 54 };
+const CONTENT_W = A4.w - M.left - M.right;
+
+/* ------------------------------- encoding -------------------------------- */
+const enc = new TextEncoder();
+function latin1(str) {
+  const out = new Uint8Array(str.length);
+  for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xff;
+  return out;
+}
+function concat(parts) {
+  let n = 0;
+  for (const p of parts) n += p.length;
+  const out = new Uint8Array(n);
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+async function deflate(u8) {
+  if (typeof CompressionStream === 'undefined') return null;
+  try {
+    const cs = new CompressionStream('deflate');
+    const stream = new Blob([u8]).stream().pipeThrough(cs);
+    const buf = await new Response(stream).arrayBuffer();
+    return new Uint8Array(buf);
+  } catch (e) { return null; }
+}
+const hex4 = (n) => n.toString(16).padStart(4, '0');
+const pdfNum = (n) => (Math.round(n * 1000) / 1000).toString();
+
+/* -------------------------------- writer --------------------------------- */
+class Writer {
+  constructor() {
+    this.objects = []; // 1-based
+    this.offsets = [];
+  }
+  reserve() { this.objects.push(null); return this.objects.length; }
+  set(id, value) { this.objects[id - 1] = value; }
+  push(value) { this.objects.push(value); return this.objects.length; }
+
+  async serialize() {
+    const parts = [];
+    let pos = 0;
+    const push = (u8) => { parts.push(u8); pos += u8.length; };
+    push(latin1('%PDF-1.7\n%\xE2\xE3\xCF\xD3\n'));
+    for (let i = 0; i < this.objects.length; i++) {
+      const obj = this.objects[i];
+      this.offsets[i] = pos;
+      const id = i + 1;
+      if (!obj) { push(latin1(`${id} 0 obj\nnull\nendobj\n`)); continue; }
+      if (obj.stream) {
+        let data = obj.stream;
+        let filter = '';
+        if (obj.compress !== false) {
+          const z = await deflate(data);
+          if (z && z.length < data.length) { data = z; filter = ' /Filter /FlateDecode'; }
+        }
+        const dict = obj.dict.replace(/>>\s*$/, '') + ` /Length ${data.length}${filter} >>`;
+        push(latin1(`${id} 0 obj\n${dict}\nstream\n`));
+        push(data);
+        push(latin1('\nendstream\nendobj\n'));
+      } else {
+        push(latin1(`${id} 0 obj\n${obj}\nendobj\n`));
+      }
+    }
+    const xrefStart = pos;
+    let xref = `xref\n0 ${this.objects.length + 1}\n0000000000 65535 f \n`;
+    for (let i = 0; i < this.objects.length; i++) {
+      xref += `${String(this.offsets[i]).padStart(10, '0')} 00000 n \n`;
+    }
+    const trailer = `trailer\n<< /Size ${this.objects.length + 1} /Root ${this.rootRef} 0 R` +
+      (this.infoRef ? ` /Info ${this.infoRef} 0 R` : '') + ` >>\nstartxref\n${xrefStart}\n%%EOF\n`;
+    push(latin1(xref + trailer));
+    return concat(parts);
+  }
+}
+
+/* --------------------------------- fonts --------------------------------- */
+class PdfFont {
+  constructor(writer, bytes, name) {
+    this.w = writer;
+    this.name = name;
+    this.font = parseFont(bytes);
+    this.bytes = bytes;
+    this.used = new Map(); // gid -> unicode string
+    this.ref = null;
+  }
+  async embed() {
+    const w = this.w;
+    this.fileRef = w.push({ dict: '<< >>', stream: this.bytes });
+    this.descRef = w.reserve();
+    this.toUniRef = w.reserve();
+    this.cidRef = w.reserve();
+    this.ref = w.reserve();
+  }
+  async finalize() {
+    const w = this.w;
+    const f = this.font;
+    const scale = 1000 / f.unitsPerEm;
+    const bbox = f.bbox.map((v) => pdfNum(v * scale)).join(' ');
+    w.set(this.descRef, `<< /Type /FontDescriptor /FontName /${this.name} /Flags 32 ` +
+      `/FontBBox [${bbox}] /ItalicAngle ${f.italicAngle} /Ascent ${pdfNum(f.ascender * scale)} ` +
+      `/Descent ${pdfNum(f.descender * scale)} /CapHeight ${pdfNum((f.ascender * 0.7) * scale)} ` +
+      `/StemV 80 /FontFile2 ${this.fileRef} 0 R >>`);
+    w.set(this.cidRef, `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /${this.name} ` +
+      `/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> ` +
+      `/FontDescriptor ${this.descRef} 0 R /DW 1000 /W [ ${this.widthsArray(scale)} ] ` +
+      `/CIDToGIDMap /Identity >>`);
+    w.set(this.ref, `<< /Type /Font /Subtype /Type0 /BaseFont /${this.name} ` +
+      `/Encoding /Identity-H /DescendantFonts [${this.cidRef} 0 R] /ToUnicode ${this.toUniRef} 0 R >>`);
+  }
+  widthsArray(scale) {
+    const gids = [...this.used.keys()].sort((a, b) => a - b);
+    const parts = [];
+    for (const g of gids) parts.push(`${g} [${pdfNum(this.font.advance(g) * scale)}]`);
+    return parts.join(' ');
+  }
+  async finishToUnicode() {
+    const gids = [...this.used.keys()].sort((a, b) => a - b);
+    let cmap = `/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n` +
+      `/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n` +
+      `/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n` +
+      `1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n`;
+    for (let i = 0; i < gids.length; i += 100) {
+      const chunk = gids.slice(i, i + 100);
+      cmap += `${chunk.length} beginbfchar\n`;
+      for (const g of chunk) {
+        const s = this.used.get(g) || '\uFFFD';
+        let hex = '';
+        for (const ch of Array.from(s)) {
+          const cp = ch.codePointAt(0);
+          if (cp > 0xffff) {
+            const v = cp - 0x10000;
+            hex += hex4(0xd800 + (v >> 10)) + hex4(0xdc00 + (v & 0x3ff));
+          } else hex += hex4(cp);
+        }
+        cmap += `<${hex4(g)}> <${hex}>\n`;
+      }
+      cmap += 'endbfchar\n';
+    }
+    cmap += 'endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n';
+    this.w.set(this.toUniRef, { dict: '<< >>', stream: enc.encode(cmap) });
+  }
+  encode(text, size) {
+    const shaped = shapeLine(text, this.font);
+    let hex = '';
+    for (const g of shaped.glyphs) {
+      if (g.gid) {
+        hex += hex4(g.gid);
+        if (g.src) this.used.set(g.gid, g.src);
+        else if (!this.used.has(g.gid)) this.used.set(g.gid, String.fromCodePoint(g.cp));
+      }
+    }
+    return { hex, width: shaped.width * size / this.font.unitsPerEm, base: shaped.base };
+  }
+  measure(text, size) { return measureText(text, this.font, size); }
+  wrap(text, size, maxW) { return wrapText(text, this.font, size, maxW); }
+}
+
+/* -------------------------------- layout --------------------------------- */
+const COLORS = {
+  ink: [0.12, 0.13, 0.16],
+  muted: [0.42, 0.44, 0.5],
+  line: [0.82, 0.84, 0.88],
+  accent: [0.11, 0.45, 0.42],
+  accentSoft: [0.93, 0.97, 0.96],
+  boxFill: [0.97, 0.975, 0.98],
+  noteFill: [1.0, 0.97, 0.93],
+  headFill: [0.90, 0.94, 0.94],
+};
+
+class Layout {
+  constructor(fonts) {
+    this.fonts = fonts; // {regular: PdfFont, bold: PdfFont}
+    this.pages = [];
+    this.page = null;
+    this.headings = [];
+    this.newPage();
+  }
+  newPage() {
+    this.page = { ops: [], index: this.pages.length };
+    this.pages.push(this.page);
+    this.y = M.top;
+  }
+  get pageH() { return A4.h; }
+  startPage() { if (this.page.ops.length) this.newPage(); }
+  get bottom() { return A4.h - M.bottom; }
+  space(h) { return this.y + h <= this.bottom; }
+  ensure(h) { if (!this.space(h)) this.newPage(); }
+
+  fillColor(c) { this.page.ops.push(`${pdfNum(c[0])} ${pdfNum(c[1])} ${pdfNum(c[2])} rg`); }
+  strokeColor(c) { this.page.ops.push(`${pdfNum(c[0])} ${pdfNum(c[1])} ${pdfNum(c[2])} RG`); }
+  rect(x, yTop, w, h, fill, stroke, radius = 0) {
+    const y = A4.h - yTop - h;
+    if (fill) this.fillColor(fill);
+    if (stroke) this.strokeColor(stroke);
+    const op = fill && stroke ? 'B' : fill ? 'f' : 'S';
+    this.page.ops.push(`${pdfNum(x)} ${pdfNum(y)} ${pdfNum(w)} ${pdfNum(h)} re ${op}`);
+  }
+  line(x1, yTop, x2, yTop2) {
+    this.page.ops.push(`${pdfNum(x1)} ${pdfNum(A4.h - yTop)} m ${pdfNum(x2)} ${pdfNum(A4.h - yTop2)} l S`);
+  }
+
+  // Draw one already-wrapped line. align: 'right' | 'left' | 'center'
+  drawLine(text, x, yTop, { font, size = 11, color = COLORS.ink, align = 'auto', maxW = 0, dir = 'auto' }) {
+    const f = font;
+    const encd = f.encode(text, size);
+    let dx = x;
+    if (align === 'right') dx = x + (maxW - encd.width);
+    else if (align === 'center') dx = x + (maxW - encd.width) / 2;
+    else if (align === 'auto') {
+      const isRtl = dir === 'rtl' || (dir === 'auto' && encd.base === 'rtl');
+      dx = isRtl ? x + (maxW - encd.width) : x;
+    }
+    this.fillColor(color);
+    const y = A4.h - yTop - size * 0.78;
+    this.page.ops.push(`BT /${f.name} ${pdfNum(size)} Tf ${pdfNum(dx)} ${pdfNum(y)} Td <${encd.hex}> Tj ET`);
+    return encd.width;
+  }
+
+  // Paragraph text. Returns height used.
+  paragraph(text, opts = {}) {
+    const { font = this.fonts.regular, size = 11, color = COLORS.ink, dir = 'auto', x = M.left, maxW = CONTENT_W, leading = 1.5, align = 'auto' } = opts;
+    if (!text || !String(text).trim()) return 0;
+    const lines = font.wrap(String(text), size, maxW);
+    const lh = size * leading;
+    for (const ln of lines) {
+      this.ensure(lh);
+      this.drawLine(ln, x, this.y, { font, size, color, align, maxW, dir });
+      this.y += lh;
+    }
+    return lines.length * lh;
+  }
+}
+
+/* ------------------------------ block render ------------------------------ */
+async function renderBlocks(blocks, fonts, tocPagesResolver) {
+  const L = new Layout(fonts);
+  const headingPages = new Map(); // key -> page index
+  const bookmarks = [];
+
+  for (let bi = 0; bi < blocks.length; bi++) {
+    const b = blocks[bi];
+    switch (b.t) {
+      case 'cover': {
+        const p = L.page;
+        L.fillColor(COLORS.accent);
+        p.ops.push(`0 ${pdfNum(A4.h - 250)} ${pdfNum(A4.w)} 250 re f`);
+        L.y = 150;
+        L.drawLine(b.kicker || '', M.left + 10, 90, { font: fonts.bold, size: 12, color: [0.85, 0.95, 0.93], align: 'left', maxW: CONTENT_W });
+        L.y = 120;
+        L.paragraph(b.titleAr, { font: fonts.bold, size: 30, color: [1, 1, 1], leading: 1.35 });
+        L.y += 8;
+        L.paragraph(b.titleOrig, { font: fonts.bold, size: 16, color: [0.92, 0.97, 0.96], dir: 'ltr', leading: 1.4 });
+        L.y = 300;
+        if (b.author) L.paragraph(b.author, { size: 13, color: COLORS.muted, dir: 'ltr' });
+        if (b.pages) L.paragraph(b.pages, { size: 13, color: COLORS.muted });
+        L.y = A4.h - 150;
+        if (b.footer) L.paragraph(b.footer, { size: 10, color: COLORS.muted, align: 'center', maxW: CONTENT_W });
+        break;
+      }
+      case 'toc': {
+        const entries = b.entries;
+        const nums = tocPagesResolver ? tocPagesResolver(entries) : entries.map(() => 0);
+        L.startPage();
+        L.paragraph(b.title || 'الفهرس', { font: fonts.bold, size: 22, color: COLORS.accent, leading: 1.6 });
+        L.y += 10;
+        for (let i = 0; i < entries.length; i++) {
+          const e = entries[i];
+          const size = e.level === 1 ? 12 : 10.5;
+          const font = e.level === 1 ? fonts.bold : fonts.regular;
+          const num = String(nums[i] ?? '');
+          const numW = font.measure(num, size) + 8;
+          L.ensure(size * 2.1);
+          const rowTop = L.y;
+          L.drawLine(e.label, M.left, rowTop, { font, size, color: e.level === 1 ? COLORS.ink : COLORS.muted, align: 'right', maxW: CONTENT_W - numW - 10 });
+          L.drawLine(num, M.left + CONTENT_W - numW, rowTop, { font, size, color: COLORS.muted, align: 'left', maxW: numW });
+          // dotted leader
+          L.strokeColor([0.85, 0.86, 0.9]);
+          const lw = font.measure(e.label, size);
+          const startX = M.left + CONTENT_W - numW - 10 - lw - 6;
+          if (startX > M.left) {
+            for (let x = startX; x > M.left + 4; x -= 7) {
+              L.page.ops.push(`${pdfNum(x)} ${pdfNum(A4.h - rowTop - size * 0.35)} 1.6 0.4 re f`);
+            }
+          }
+          L.y = rowTop + size * (e.level === 1 ? 1.9 : 1.7);
+        }
+        break;
+      }
+      case 'h1': {
+        L.startPage();
+        if (b.key) headingPages.set(b.key, L.page.index);
+        bookmarks.push({ level: 1, title: b.bookmarkTitle || b.text, page: L.page.index, y: L.y });
+        L.y += 8;
+        L.paragraph(b.text, { font: fonts.bold, size: 18, color: COLORS.accent, leading: 1.45 });
+        if (b.sub) L.paragraph(b.sub, { font: fonts.bold, size: 12.5, color: COLORS.muted, dir: 'ltr', leading: 1.4 });
+        L.y += 4;
+        L.fillColor(COLORS.accent);
+        L.page.ops.push(`${pdfNum(M.left)} ${pdfNum(A4.h - L.y)} ${pdfNum(CONTENT_W)} 2.5 re f`);
+        L.y += 16;
+        break;
+      }
+      case 'h2': {
+        L.ensure(46);
+        L.y += 6;
+        L.paragraph(b.text, { font: fonts.bold, size: 14, color: COLORS.ink, leading: 1.4 });
+        L.y += 6;
+        break;
+      }
+      case 'h3': {
+        L.ensure(34);
+        L.y += 4;
+        L.paragraph(b.text, { font: fonts.bold, size: 12, color: COLORS.accent, leading: 1.4 });
+        L.y += 4;
+        break;
+      }
+      case 'para': {
+        L.y += b.gap === undefined ? 2 : b.gap;
+        L.paragraph(b.text, { size: b.size || 11, color: b.muted ? COLORS.muted : COLORS.ink, dir: b.dir || 'auto' });
+        L.y += 4;
+        break;
+      }
+      case 'sentences': {
+        for (const s of b.items) {
+          const pad = 9;
+          const innerW = CONTENT_W - pad * 2 - 6;
+          const origSize = 10.5, arSize = 12.5;
+          const origLines = s.orig ? fonts.regular.wrap(s.orig, origSize, innerW) : [];
+          const arLines = s.ar ? fonts.regular.wrap(s.ar, arSize, innerW) : [];
+          const h = pad * 2 + origLines.length * origSize * 1.45 + arLines.length * arSize * 1.55 + (origLines.length && arLines.length ? 8 : 0);
+          if (!L.space(h + 8)) L.newPage();
+          const top = L.y;
+          L.rect(M.left, top, CONTENT_W, h, COLORS.boxFill, COLORS.line);
+          let yy = top + pad;
+          for (const ln of origLines) {
+            L.drawLine(ln, M.left + pad, yy, { font: fonts.regular, size: origSize, color: COLORS.muted, align: 'left', maxW: innerW });
+            yy += origSize * 1.45;
+          }
+          if (origLines.length && arLines.length) {
+            L.strokeColor([0.88, 0.89, 0.92]);
+            L.line(M.left + pad, yy + 2, M.left + CONTENT_W - pad, yy + 2);
+            yy += 8;
+          }
+          for (const ln of arLines) {
+            L.drawLine(ln, M.left + pad, yy, { font: fonts.regular, size: arSize, color: COLORS.ink, align: 'right', maxW: innerW });
+            yy += arSize * 1.55;
+          }
+          if (s.page) {
+            L.drawLine(String(s.page), M.left + pad, top + 1.5, { font: fonts.regular, size: 7.5, color: [0.6, 0.62, 0.66], align: 'left', maxW: 40 });
+          }
+          L.y = top + h + 6;
+        }
+        break;
+      }
+      case 'box': {
+        const pad = 10;
+        const innerW = CONTENT_W - pad * 2;
+        const size = b.size || 11;
+        const fill = b.kind === 'note' ? COLORS.noteFill : COLORS.accentSoft;
+        const lines = [];
+        if (b.title) lines.push({ text: b.title, font: fonts.bold, size: size + 0.5, color: b.kind === 'note' ? [0.6, 0.35, 0.1] : COLORS.accent });
+        for (const ln of (b.lines || [])) lines.push({ text: ln, font: fonts.regular, size, color: COLORS.ink });
+        const wrapped = [];
+        for (const ln of lines) {
+          const ls = ln.font.wrap(ln.text, ln.size, innerW);
+          for (const l of ls) wrapped.push({ ...ln, text: l });
+        }
+        let h = pad * 2;
+        for (const w of wrapped) h += w.size * 1.55;
+        if (!L.space(Math.min(h, L.bottom - M.top - 20))) L.newPage();
+        const top = L.y;
+        L.rect(M.left, top, CONTENT_W, h, fill, null);
+        L.fillColor(b.kind === 'note' ? [0.85, 0.55, 0.2] : COLORS.accent);
+        L.page.ops.push(`${pdfNum(M.left)} ${pdfNum(A4.h - top - h)} 3 ${pdfNum(h)} re f`);
+        let yy = top + pad;
+        for (const w of wrapped) {
+          L.drawLine(w.text, M.left + pad, yy, { font: w.font, size: w.size, color: w.color, align: 'right', maxW: innerW });
+          yy += w.size * 1.55;
+        }
+        L.y = top + h + 8;
+        break;
+      }
+      case 'table': {
+        const cols = b.head ? b.head.length : b.rows[0].length;
+        const size = b.size || 10;
+        const pad = 6;
+        const widths = b.widths || Array(cols).fill(CONTENT_W / cols);
+        // measure rows
+        const rows = [];
+        const allRows = b.head ? [b.head, ...b.rows] : b.rows;
+        for (let ri = 0; ri < allRows.length; ri++) {
+          const cells = allRows[ri].map((c, ci) => fonts.regular.wrap(String(c ?? ''), size, widths[ci] - pad * 2));
+          const h = Math.max(...cells.map((c) => c.length)) * size * 1.5 + pad * 2;
+          rows.push({ cells, h, header: ri === 0 && !!b.head });
+        }
+        for (let ri = 0; ri < rows.length; ri++) {
+          const row = rows[ri];
+          if (!L.space(row.h)) {
+            L.newPage();
+            if (b.repeatHead && b.head && ri > 0) { /* keep simple */ }
+          }
+          const top = L.y;
+          if (row.header) L.rect(M.left, top, CONTENT_W, row.h, COLORS.headFill, null);
+          else if (ri % 2 === 0) L.rect(M.left, top, CONTENT_W, row.h, [0.985, 0.988, 0.99], null);
+          L.strokeColor(COLORS.line);
+          L.page.ops.push(`${pdfNum(M.left)} ${pdfNum(A4.h - top - row.h)} ${pdfNum(CONTENT_W)} ${pdfNum(row.h)} re S`);
+          // cells right-to-left: first column on the right
+          let x = M.left + CONTENT_W;
+          for (let ci = 0; ci < cols; ci++) {
+            const w = widths[ci];
+            x -= w;
+            L.page.ops.push(`${pdfNum(x)} ${pdfNum(A4.h - top)} m ${pdfNum(x)} ${pdfNum(A4.h - top - row.h)} l S`);
+            let yy = top + pad;
+            for (const ln of row.cells[ci]) {
+              L.drawLine(ln, x + pad, yy, { font: row.header ? fonts.bold : fonts.regular, size, color: COLORS.ink, align: 'right', maxW: w - pad * 2 });
+              yy += size * 1.5;
+            }
+          }
+          L.y = top + row.h;
+        }
+        L.y += 10;
+        break;
+      }
+      case 'bullets': {
+        for (const item of b.items) {
+          const lines = fonts.regular.wrap(item, b.size || 11, CONTENT_W - 18);
+          L.ensure(lines.length * (b.size || 11) * 1.55);
+          const top = L.y;
+          L.fillColor(COLORS.accent);
+          L.page.ops.push(`${pdfNum(M.left + CONTENT_W - 6)} ${pdfNum(A4.h - top - 8)} 4 4 re f`);
+          let yy = top;
+          for (const ln of lines) {
+            L.drawLine(ln, M.left, yy, { font: fonts.regular, size: b.size || 11, color: COLORS.ink, align: 'right', maxW: CONTENT_W - 14 });
+            yy += (b.size || 11) * 1.55;
+          }
+          L.y = yy + 4;
+        }
+        L.y += 4;
+        break;
+      }
+      case 'mindmap': {
+        const branches = b.branches || [];
+        const center = b.center || '';
+        const R = 150;
+        const h = 340;
+        if (!L.space(h)) L.newPage();
+        const cx = M.left + CONTENT_W / 2;
+        const cy = L.y + h / 2;
+        const cw = Math.min(180, fonts.bold.measure(center, 12) + 30);
+        const n = Math.max(branches.length, 1);
+        const pts = branches.map((br, i) => {
+          const ang = (-Math.PI / 2) + (i * 2 * Math.PI / n);
+          return { br, x: cx + Math.cos(ang) * R * 1.55, y: cy + Math.sin(ang) * R * 0.92 };
+        });
+        // connectors
+        L.strokeColor([0.75, 0.8, 0.82]);
+        for (const p of pts) {
+          L.page.ops.push(`${pdfNum(cx)} ${pdfNum(A4.h - cy)} m ${pdfNum(p.x)} ${pdfNum(A4.h - p.y)} l S`);
+        }
+        // center
+        L.rect(cx - cw / 2, cy - 17, cw, 34, COLORS.accent, null);
+        L.drawLine(center, cx - cw / 2, cy - 6, { font: fonts.bold, size: 12, color: [1, 1, 1], align: 'center', maxW: cw });
+        // branches
+        for (const p of pts) {
+          const label = p.br.label || '';
+          const bw = Math.min(150, fonts.bold.measure(label, 9.5) + 18);
+          L.rect(p.x - bw / 2, p.y - 12, bw, 24, COLORS.accentSoft, COLORS.accent);
+          L.drawLine(label, p.x - bw / 2, p.y - 4, { font: fonts.bold, size: 9.5, color: COLORS.accent, align: 'center', maxW: bw });
+          const kids = (p.br.children || []).slice(0, 3);
+          let ky = p.y + 18;
+          for (const k of kids) {
+            const kl = fonts.regular.wrap(String(k), 8, 130)[0] || '';
+            L.drawLine(kl, p.x - 70, ky, { font: fonts.regular, size: 8, color: COLORS.muted, align: 'center', maxW: 140 });
+            ky += 12;
+          }
+        }
+        L.y += h + 10;
+        break;
+      }
+      case 'spacer': L.y += b.h || 8; break;
+      case 'pagebreak': L.newPage(); break;
+    }
+  }
+  return { pages: L.pages, bookmarks };
+}
+
+/* -------------------------------- build ---------------------------------- */
+async function buildPdf({ blocks, meta = {}, fonts: fontBytes }) {
+  const writer = new Writer();
+  const reg = new PdfFont(writer, fontBytes.regular, 'YalaaAr');
+  const bold = new PdfFont(writer, fontBytes.bold, 'YalaaArBold');
+  await reg.embed();
+  await bold.embed();
+  const fonts = { regular: reg, bold };
+
+  // 1) measure TOC page count using placeholder numbers
+  const tocIdx = blocks.findIndex((b) => b.t === 'toc');
+  let tocPageCount = 0;
+  if (tocIdx >= 0) {
+    const trial = blocks.map((b, i) => (i === tocIdx ? { ...b, entries: b.entries.map((e) => ({ ...e })) } : b));
+    const r = await renderBlocks(trial.slice(0, tocIdx + 1), fonts, null);
+    // count pages after cover: pages index >= 1
+    tocPageCount = r.pages.length - 1;
+  }
+  // 2) real pass: body page numbers = 1 + tocPageCount + bodyIndex
+  let bodyOffset = 1 + tocPageCount;
+  let result = null;
+  let numbers = null;
+  for (let pass = 0; pass < 2; pass++) {
+    const resolver = (entries) => entries.map((e) => (e.pageIndex === undefined ? '' : e.pageIndex + 1));
+    const blocksNow = blocks.map((b, i) => (i === tocIdx ? { ...b, entries: b.entries.map((e) => ({ ...e })) } : b));
+    result = await renderBlocks(blocksNow, fonts, resolver);
+    const newTocCount = tocIdx >= 0 ? (result.pages.filter((p) => p.isToc).length || tocPageCount) : 0;
+    // recompute entries' pageIndex from bookmarks (headings record page index)
+    const bm = result.bookmarks;
+    if (tocIdx >= 0) {
+      const entries = blocks[tocIdx].entries;
+      entries.forEach((e) => {
+        const found = bm.find((x) => x.title === e.match || (e.key && x.title === e.key));
+        if (found) e.pageIndex = found.page;
+      });
+    }
+    if (pass === 1) break;
+    if (newTocCount !== tocPageCount) { tocPageCount = newTocCount; bodyOffset = 1 + tocPageCount; }
+  }
+
+  // page objects
+  const pagesRef = writer.reserve();
+  const pageRefs = [];
+  const contentRefs = [];
+  for (const p of result.pages) {
+    const content = p.ops.join('\n');
+    const ref = writer.push({ dict: '<< >>', stream: enc.encode(content) });
+    contentRefs.push(ref);
+  }
+  const resources = `<< /Font << /${reg.name} ${reg.ref} 0 R /${bold.name} ${bold.ref} 0 R >> >>`;
+  for (let i = 0; i < result.pages.length; i++) {
+    pageRefs.push(writer.push(`<< /Type /Page /Parent ${pagesRef} 0 R /MediaBox [0 0 ${A4.w} ${A4.h}] ` +
+      `/Resources ${resources} /Contents ${contentRefs[i]} 0 R >>`));
+  }
+  writer.set(pagesRef, `<< /Type /Pages /Count ${pageRefs.length} /Kids [${pageRefs.map((r) => `${r} 0 R`).join(' ')}] >>`);
+
+  // outline
+  const outlineRef = writer.reserve();
+  if (result.bookmarks.length) {
+    const itemRefs = result.bookmarks.map(() => writer.reserve());
+    result.bookmarks.forEach((b, i) => {
+      const dest = `[${pageRefs[b.page]} 0 R /XYZ 0 ${pdfNum(A4.h - b.y)} null]`;
+      const prev = i > 0 ? `/Prev ${itemRefs[i - 1]} 0 R` : '';
+      const next = i < itemRefs.length - 1 ? `/Next ${itemRefs[i + 1]} 0 R` : '';
+      writer.set(itemRefs[i], `<< /Title <${utf16hex(b.title)}> /Parent ${outlineRef} 0 R ${prev} ${next} /Dest ${dest} >>`);
+    });
+    writer.set(outlineRef, `<< /Type /Outlines /First ${itemRefs[0]} 0 R /Last ${itemRefs[itemRefs.length - 1]} 0 R /Count ${itemRefs.length} >>`);
+  } else {
+    writer.set(outlineRef, '<< /Type /Outlines /Count 0 >>');
+  }
+
+  const catalogRef = writer.push(`<< /Type /Catalog /Pages ${pagesRef} 0 R /Outlines ${outlineRef} 0 R /PageMode /UseOutlines /Lang (ar) /ViewerPreferences << /Direction /R2L >> >>`);
+  writer.rootRef = catalogRef;
+  const infoRef = writer.push(`<< /Title <${utf16hex(meta.title || '')}> /Author <${utf16hex(meta.author || '')}> ` +
+    `/Producer (Yalaa) /Creator (Yalaa) >>`);
+  writer.infoRef = infoRef;
+
+  await reg.finalize();
+  await bold.finalize();
+  await reg.finishToUnicode();
+  await bold.finishToUnicode();
+
+  return { bytes: await writer.serialize(), pageCount: result.pages.length, bookmarks: result.bookmarks };
+}
+
+function utf16hex(str) {
+  let hex = '\uFEFF';
+  for (const ch of Array.from(str || '')) {
+    const cp = ch.codePointAt(0);
+    if (cp > 0xffff) {
+      const v = cp - 0x10000;
+      hex += String.fromCharCode(0xd800 + (v >> 10)) + String.fromCharCode(0xdc00 + (v & 0x3ff));
+    } else hex += ch;
+  }
+  let out = '';
+  for (let i = 0; i < hex.length; i++) out += hex4(hex.charCodeAt(i));
+  return out;
+}
+
+
+// memo-pdf.js — turns a Yalaa memo JSON into PDF flow blocks.
+function memoToBlocks(memo) {
+  const book = memo.book || {};
+  const blocks = [];
+  const sections = memo.sections || [];
+  const app = memo.appendices || {};
+
+  blocks.push({
+    t: 'cover',
+    kicker: 'YALAA — مذكرة دراسية ثنائية اللغة',
+    titleAr: book.titleArabic || book.title || 'مذكرة دراسية',
+    titleOrig: book.title || '',
+    author: [book.author, book.source].filter(Boolean).join(' — '),
+    pages: book.pages ? `الكتاب الأصلي: ${book.pages} صفحة · عدد الأقسام: ${sections.length}` : '',
+    footer: 'مذكرة ثنائية اللغة: النص الأصلي + الترجمة العربية الكاملة',
+  });
+
+  const entries = [];
+  sections.forEach((s) => {
+    entries.push({ level: 1, label: sectionTitle(s), match: sectionTitle(s) });
+    (s.paragraphs || []).forEach((p, i) => {
+      const first = (p.sentences || [])[0];
+      if (first && first.orig) {
+        const short = String(first.orig).slice(0, 60);
+        entries.push({ level: 2, label: `فقرة ${i + 1}: ${short}`, match: `فقرة ${i + 1}` });
+      }
+    });
+  });
+  const appendixTitles = appendixHeadings(app);
+  appendixTitles.forEach((a) => entries.push({ level: 1, label: a.title, match: a.title }));
+  blocks.push({ t: 'toc', title: 'الفهرس', entries });
+
+  sections.forEach((s) => {
+    const title = sectionTitle(s);
+    blocks.push({ t: 'h1', text: title, sub: s.titleOriginal || '', bookmarkTitle: title });
+    (s.paragraphs || []).forEach((p, pi) => {
+      const items = (p.sentences || []).filter((x) => x && (x.orig || x.ar));
+      if (items.length) blocks.push({ t: 'sentences', items });
+      const ex = p.explanation;
+      if (ex && (ex.text || (ex.terms || []).length)) {
+        const lines = [];
+        if (ex.text) lines.push(ex.text);
+        blocks.push({ t: 'box', kind: 'explain', title: 'شرح الفقرة', lines });
+        const terms = (ex.terms || []).filter((t) => t && t.term);
+        if (terms.length) blocks.push(termsTable(terms));
+      }
+    });
+    const secTerms = (s.terms || []).filter((t) => t && t.term);
+    if (secTerms.length) {
+      blocks.push({ t: 'h2', text: 'جدول المصطلحات' });
+      blocks.push(termsTable(secTerms));
+    }
+    if ((s.exercises || []).length) {
+      blocks.push({ t: 'h2', text: 'حل أسئلة الكتاب الأصلية' });
+      (s.exercises || []).forEach((q, i) => {
+        blocks.push({ t: 'para', text: `سؤال ${i + 1}: ${q.q || ''}` });
+        blocks.push({ t: 'box', kind: 'explain', title: 'الإجابة', lines: [q.a || ''] });
+      });
+    }
+    if ((s.quickReview || []).length) {
+      blocks.push({ t: 'h2', text: 'مراجعة سريعة' });
+      blocks.push({ t: 'bullets', items: s.quickReview });
+    }
+    if ((s.notes || []).length) {
+      blocks.push({ t: 'box', kind: 'note', title: 'ملاحظات على الأصل', lines: s.notes });
+    }
+  });
+
+  appendixTitles.forEach((a) => {
+    blocks.push({ t: 'h1', text: a.title, bookmarkTitle: a.title });
+    a.render(blocks);
+  });
+
+  return blocks;
+}
+
+function sectionTitle(s) {
+  const n = s.n || '';
+  const parts = [`القسم ${n}`, s.titleOriginal || '', s.titleArabic || ''].filter(Boolean);
+  return parts.join(' — ');
+}
+
+function termsTable(terms) {
+  return {
+    t: 'table',
+    head: ['المصطلح', 'المعنى', 'ملاحظة'],
+    widths: [150, 268, 85],
+    rows: terms.map((t) => [t.term || '', t.meaning || '', t.note || '']),
+  };
+}
+
+function appendixHeadings(app) {
+  const out = [];
+  if ((app.comparisons || []).length) out.push({ title: 'ملحق أ — جداول المقارنة', render: (b) => renderComparisons(app.comparisons, b) });
+  if ((app.mindmaps || []).length) out.push({ title: 'ملحق ب — الخرائط الذهنية', render: (b) => renderMindmaps(app.mindmaps, b) });
+  if ((app.quickReview || []).length) out.push({ title: 'ملحق ج — المراجعة السريعة لكل قسم', render: (b) => renderQuickReview(app.quickReview, b) });
+  if (app.examNight && (app.examNight.items || []).length) out.push({ title: 'ملحق د — ملخص ليلة الامتحان', render: (b) => renderExamNight(app.examNight, b) });
+  if ((app.mcq || []).length) out.push({ title: 'ملحق هـ — أسئلة اختيار من متعدد', render: (b) => renderMcq(app.mcq, b) });
+  if ((app.glossary || []).length) out.push({ title: 'ملحق و — قاموس المصطلحات الأبجدي', render: (b) => renderGlossary(app.glossary, b) });
+  return out;
+}
+
+function renderComparisons(list, blocks) {
+  list.forEach((c) => {
+    blocks.push({ t: 'h2', text: c.title || 'جدول مقارنة' });
+    const cols = c.columns || [];
+    const w = 503 / Math.max(cols.length, 1);
+    blocks.push({ t: 'table', head: cols, widths: cols.map(() => w), rows: c.rows || [] });
+  });
+}
+
+function renderMindmaps(list, blocks) {
+  list.forEach((m) => {
+    blocks.push({ t: 'h2', text: m.title || 'خريطة ذهنية' });
+    blocks.push({ t: 'mindmap', center: m.center || m.title || '', branches: m.branches || [] });
+  });
+}
+
+function renderQuickReview(list, blocks) {
+  list.forEach((q) => {
+    blocks.push({ t: 'h3', text: q.section || '' });
+    blocks.push({ t: 'bullets', items: q.items || [] });
+  });
+}
+
+function renderExamNight(x, blocks) {
+  if (x.title) blocks.push({ t: 'para', text: x.title, size: 12 });
+  blocks.push({ t: 'bullets', items: x.items || [] });
+}
+
+function renderMcq(list, blocks) {
+  list.forEach((q, i) => {
+    blocks.push({ t: 'para', text: `${i + 1}) ${q.q || ''}` });
+    const opts = (q.options || []).map((o, k) => `${'أبجد'[k] || k + 1}) ${o}`);
+    if (opts.length) blocks.push({ t: 'bullets', items: opts, size: 10 });
+  });
+  blocks.push({ t: 'h2', text: 'مفتاح الإجابات' });
+  blocks.push({
+    t: 'table',
+    head: ['رقم السؤال', 'الإجابة', 'التعليل'],
+    widths: [90, 80, 333],
+    rows: list.map((q, i) => [`${i + 1}`, 'أبجد'[q.answer] || String((q.answer || 0) + 1), q.explain || '']),
+  });
+}
+
+function renderGlossary(list, blocks) {
+  const sorted = list.slice().sort((a, b) => String(a.term || '').localeCompare(String(b.term || ''), 'ar'));
+  blocks.push({
+    t: 'table',
+    head: ['المصطلح', 'المعنى', 'ملاحظة'],
+    widths: [150, 268, 85],
+    rows: sorted.map((g) => [g.term || '', g.meaning || '', g.note || '']),
+  });
+}
+
+
+// app.js — Yalaa: PDF → bilingual study memo, entirely in the browser.
+
+
+
+
+const PDFJS_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+const PDFJS_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+let _pdfjs = null;
+async function loadPdfjs() {
+  if (!_pdfjs) {
+    _pdfjs = await import(PDFJS_URL);
+    _pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+  }
+  return _pdfjs;
+}
+
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; };
+const state = { doc: null, memo: null, stop: false };
+
+/* ------------------------------ storage ------------------------------- */
+const DB_NAME = 'yalaa';
+function openDb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('kv'); };
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function kvGet(k) {
+  const db = await openDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('kv', 'readonly').objectStore('kv').get(k);
+    tx.onsuccess = () => res(tx.result);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+async function kvSet(k, v) {
+  const db = await openDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('kv', 'readwrite').objectStore('kv').put(v, k);
+    tx.onsuccess = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
+}
+async function kvDel(k) {
+  const db = await openDb();
+  return new Promise((res, rej) => {
+    const tx = db.transaction('kv', 'readwrite').objectStore('kv').delete(k);
+    tx.onsuccess = () => res();
+    tx.onerror = () => rej(tx.error);
+  });
+}
+
+function toast(msg) {
+  const t = $('#toast');
+  t.querySelector('div').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ------------------------------- steps -------------------------------- */
+const SCREENS = ['upload', 'scan', 'plan', 'memo'];
+function show(step) {
+  SCREENS.forEach((s) => {
+    $('#screen-' + s).classList.toggle('hidden', s !== step);
+    const chip = document.querySelector(`.step[data-s="${s}"]`);
+    const idx = SCREENS.indexOf(s), cur = SCREENS.indexOf(step);
+    chip.classList.toggle('active', s === step);
+    chip.classList.toggle('done', idx < cur);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ----------------------------- extraction ----------------------------- */
+function detectLanguage(text) {
+  const ar = (text.match(/[\u0600-\u06FF]/g) || []).length;
+  const la = (text.match(/[A-Za-z\u00C0-\u024F]/g) || []).length;
+  if (ar > la) return 'ar';
+  if (/[äöüßÄÖÜ]/.test(text)) return 'de';
+  if (/[ñáéíóúü¿¡]/i.test(text)) return 'es';
+  if (/[àâçèéêëîïôùûœ]/i.test(text)) return 'fr';
+  return 'en';
+}
+
+async function extractPdf(file, onProgress) {
+  const buf = await file.arrayBuffer();
+  const lib = await loadPdfjs();
+  const doc = await lib.getDocument({ data: buf, isEvalSupported: false }).promise;
+  const pages = [];
+  const lines = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i);
+    const tc = await page.getTextContent();
+    const byLine = new Map();
+    for (const item of tc.items) {
+      if (!item.str) continue;
+      const y = Math.round(item.transform[5]);
+      const size = Math.abs(item.transform[3]) || 10;
+      if (!byLine.has(y)) byLine.set(y, { y, size, parts: [] });
+      const L = byLine.get(y);
+      L.parts.push(item.str);
+      L.size = Math.max(L.size, size);
+    }
+    const pageLines = [...byLine.values()].sort((a, b) => b.y - a.y);
+    for (const L of pageLines) {
+      const text = L.parts.join(' ').replace(/\s+/g, ' ').trim();
+      if (text) lines.push({ page: i, text, size: L.size });
+    }
+    const text = pageLines.map((L) => L.parts.join(' ').trim()).join('\n');
+    const usable = (text.replace(/[^A-Za-z\u0600-\u06FF0-9]/g, '') || '').length;
+    pages.push({ n: i, text, chars: usable, unreadable: usable < 40 });
+    onProgress && onProgress(i, doc.numPages);
+    if (i % 5 === 0) await new Promise((r) => setTimeout(r, 0));
+  }
+  const allText = pages.map((p) => p.text).join('\n');
+  return {
+    name: file.name,
+    pageCount: doc.numPages,
+    pages,
+    lines,
+    unreadable: pages.filter((p) => p.unreadable).map((p) => p.n),
+    language: detectLanguage(allText),
+    size: file.size,
+  };
+}
+
+/* ------------------------------- plan --------------------------------- */
+const HEADING_RE = /^(chapter|part|unit|section|lesson|appendix|kapitel|teil|cap[ií]tulo|unidad|الباب|الفصل|القسم|الوحدة|الدرس|ملحق)\b/i;
+
+function buildSections(doc) {
+  const sizes = doc.lines.map((l) => l.size).sort((a, b) => a - b);
+  const median = sizes.length ? sizes[Math.floor(sizes.length / 2)] : 10;
+  const heads = [];
+  for (const L of doc.lines) {
+    const short = L.text.length <= 110;
+    const big = L.size >= median * 1.18;
+    if (short && (big || HEADING_RE.test(L.text))) {
+      if (!heads.length || heads[heads.length - 1].page !== L.page) heads.push({ page: L.page, title: L.text.slice(0, 110) });
+    }
+  }
+  const sections = [];
+  if (heads.length >= 2) {
+    heads.forEach((h, i) => {
+      const start = h.page;
+      const end = i + 1 < heads.length ? Math.max(start, heads[i + 1].page - 1) : doc.pageCount;
+      if (end < start) return;
+      sections.push({ n: sections.length + 1, titleOriginal: h.title, titleArabic: '', startPage: start, endPage: end });
+    });
+  }
+  if (!sections.length) {
+    const chunk = Math.max(6, Math.ceil(doc.pageCount / 8));
+    for (let p = 1, n = 1; p <= doc.pageCount; p += chunk, n++) {
+      sections.push({ n, titleOriginal: `الصفحات ${p}–${Math.min(doc.pageCount, p + chunk - 1)}`, titleArabic: '', startPage: p, endPage: Math.min(doc.pageCount, p + chunk - 1) });
+    }
+  }
+  return sections;
+}
+
+function renderPlan() {
+  const doc = state.doc;
+  const t = $('#plan-table');
+  t.innerHTML = '';
+  const head = el('tr');
+  ['القسم', 'العنوان الأصلي', 'من صفحة', 'إلى صفحة', ''].forEach((h) => head.appendChild(el('th', null, h)));
+  t.appendChild(head);
+  doc.sections.forEach((s, i) => {
+    const tr = el('tr');
+    tr.appendChild(el('td', null, String(s.n)));
+    const tdT = el('td');
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.value = s.titleOriginal || '';
+    inp.addEventListener('input', () => { s.titleOriginal = inp.value; });
+    tdT.appendChild(inp);
+    tr.appendChild(tdT);
+    const tdS = el('td');
+    const inS = document.createElement('input');
+    inS.type = 'number'; inS.min = 1; inS.max = doc.pageCount; inS.value = s.startPage;
+    inS.addEventListener('change', () => {
+      s.startPage = Math.min(doc.pageCount, Math.max(1, parseInt(inS.value || '1', 10)));
+      if (i > 0) doc.sections[i - 1].endPage = Math.max(doc.sections[i - 1].startPage, s.startPage - 1);
+      if (i + 1 < doc.sections.length && doc.sections[i + 1].startPage <= s.startPage) doc.sections[i + 1].startPage = s.startPage + 1;
+      recalcSections(); renderPlan(); saveDoc();
+    });
+    tdS.appendChild(inS);
+    tr.appendChild(tdS);
+    tr.appendChild(el('td', null, String(s.endPage)));
+    const tdX = el('td');
+    if (doc.sections.length > 1) {
+      const b = el('button', 'btn sm ghost', 'حذف');
+      b.addEventListener('click', () => { doc.sections.splice(i, 1); recalcSections(); renderPlan(); saveDoc(); });
+      tdX.appendChild(b);
+    }
+    tr.appendChild(tdX);
+    t.appendChild(tr);
+  });
+  const total = doc.sections.reduce((a, s) => a + (s.endPage - s.startPage + 1), 0);
+  $('#plan-lead').textContent = `الكتاب ${doc.pageCount} صفحة · اللغة: ${langName(doc.language)} · عدد الأقسام المقترحة: ${doc.sections.length} · الصفحات المشمولة: ${total} من ${doc.pageCount}` +
+    (doc.unreadable.length ? ` · ${doc.unreadable.length} صفحة مش مقروءة (${doc.unreadable.join('، ')})` : ' · كل الصفحات مقروءة');
+}
+
+function recalcSections() {
+  const doc = state.doc;
+  doc.sections.forEach((s, i) => {
+    s.n = i + 1;
+    if (i + 1 < doc.sections.length) s.endPage = Math.max(s.startPage, doc.sections[i + 1].startPage - 1);
+    else s.endPage = doc.pageCount;
+  });
+}
+
+const langName = (l) => ({ ar: 'عربي', en: 'إنجليزي', de: 'ألماني', es: 'إسباني', fr: 'فرنسي' }[l] || l);
+
+function renderScan() {
+  const doc = state.doc;
+  const box = $('#scan-summary');
+  box.innerHTML = '';
+  const row = el('div', 'row');
+  row.appendChild(el('span', 'pill ok', `${doc.pageCount} صفحة`));
+  row.appendChild(el('span', 'pill', `اللغة: ${langName(doc.language)}`));
+  row.appendChild(el('span', 'pill', `${(doc.size / 1048576).toFixed(1)} ميجا`));
+  row.appendChild(el('span', 'pill', doc.name));
+  box.appendChild(row);
+  const un = $('#scan-unreadable');
+  un.innerHTML = '';
+  if (doc.unreadable.length) {
+    const card = el('div', 'note');
+    card.style.marginTop = '14px';
+    const b = el('b', null, `${doc.unreadable.length} صفحة مش مقروءة`);
+    card.appendChild(b);
+    card.appendChild(el('div', null, `الصفحات: ${doc.unreadable.join('، ')}`));
+    card.appendChild(el('div', 'small', 'دي صفحات صور ممسوحة أو خطها مش واضح، النص فيها مش قابل للاستخراج. باقي الصفحات مقروءة.'));
+    un.appendChild(card);
+  } else {
+    const card = el('div', 'note');
+    card.style.cssText = 'margin-top:14px;background:#eef7f5;border-right-color:#0f6f68';
+    card.appendChild(el('b', null, 'كل الصفحات مقروءة'));
+    card.appendChild(el('div', 'small', 'استخرجنا نص كل صفحة من أول الكتاب لآخره.'));
+    un.appendChild(card);
+  }
+}
+
+/* ------------------------------ memo html ------------------------------ */
+function renderMemo() {
+  const memo = state.memo;
+  const body = $('#memo-body');
+  body.innerHTML = '';
+  $('#memo-title').textContent = (memo.book && (memo.book.titleArabic || memo.book.title)) || 'المذكرة';
+  const secs = memo.sections || [];
+  $('#memo-meta').textContent = `${secs.length} قسم · ${(memo.book && memo.book.pages) || ''} صفحة في الأصل · الطريقة: ${memo.mode === 'explain' ? 'شرح مبسط' : 'ترجمة جملة بجملة'}`;
+
+  secs.forEach((s) => {
+    const sec = el('div', 'sec');
+    const h = el('h2', null, sectionTitle(s));
+    if (s.titleOriginal) h.appendChild(el('div', 'sub', s.titleOriginal));
+    sec.appendChild(h);
+    const b = el('div', 'body');
+    (s.paragraphs || []).forEach((p) => {
+      (p.sentences || []).forEach((sn) => {
+        if (!sn.orig && !sn.ar) return;
+        const d = el('div', 'sent');
+        if (sn.orig) { const o = el('div', 'orig', sn.orig); if (sn.page) o.appendChild(el('span', 'pg', String(sn.page))); d.appendChild(o); }
+        if (sn.ar) d.appendChild(el('div', 'ar', sn.ar));
+        b.appendChild(d);
+      });
+      if (p.explanation && (p.explanation.text || (p.explanation.terms || []).length)) {
+        const ex = el('div', 'explain');
+        ex.appendChild(el('b', null, 'شرح الفقرة'));
+        if (p.explanation.text) ex.appendChild(el('div', null, p.explanation.text));
+        if ((p.explanation.terms || []).length) ex.appendChild(termsTableHtml(p.explanation.terms));
+        b.appendChild(ex);
+      }
+    });
+    if ((s.terms || []).length) {
+      b.appendChild(el('h3', null, 'جدول المصطلحات'));
+      b.appendChild(termsTableHtml(s.terms));
+    }
+    if ((s.exercises || []).length) {
+      b.appendChild(el('h3', null, 'حل أسئلة الكتاب الأصلية'));
+      s.exercises.forEach((q, i) => {
+        b.appendChild(el('div', 'sent', ''));
+        const last = b.lastChild;
+        last.appendChild(el('div', 'orig', `سؤال ${i + 1}: ${q.q || ''}`));
+        last.appendChild(el('div', 'ar', q.a || ''));
+      });
+    }
+    if ((s.quickReview || []).length) {
+      b.appendChild(el('h3', null, 'مراجعة سريعة'));
+      const ul = el('ul');
+      s.quickReview.forEach((x) => ul.appendChild(el('li', null, x)));
+      b.appendChild(ul);
+    }
+    if ((s.notes || []).length) {
+      const n = el('div', 'note');
+      n.appendChild(el('b', null, 'ملاحظات على الأصل'));
+      s.notes.forEach((x) => n.appendChild(el('div', null, x)));
+      b.appendChild(n);
+    }
+    sec.appendChild(b);
+    body.appendChild(sec);
+  });
+
+  const app = memo.appendices || {};
+  if ((app.comparisons || []).length) {
+    const sec = el('div', 'sec');
+    sec.appendChild(el('h2', null, 'ملحق أ — جداول المقارنة'));
+    const b = el('div', 'body');
+    app.comparisons.forEach((c) => {
+      b.appendChild(el('h3', null, c.title || 'جدول مقارنة'));
+      b.appendChild(tableHtml(c.columns || [], c.rows || []));
+    });
+    sec.appendChild(b); body.appendChild(sec);
+  }
+  if ((app.mindmaps || []).length) {
+    const sec = el('div', 'sec');
+    sec.appendChild(el('h2', null, 'ملحق ب — الخرائط الذهنية'));
+    const b = el('div', 'body');
+    app.mindmaps.forEach((m) => {
+      b.appendChild(el('h3', null, m.title || 'خريطة ذهنية'));
+      b.appendChild(mindmapSvg(m));
+    });
+    sec.appendChild(b); body.appendChild(sec);
+  }
+  if ((app.quickReview || []).length) {
+    const sec = el('div', 'sec');
+    sec.appendChild(el('h2', null, 'ملحق ج — المراجعة السريعة لكل قسم'));
+    const b = el('div', 'body');
+    app.quickReview.forEach((q) => {
+      b.appendChild(el('h3', null, q.section || ''));
+      const ul = el('ul');
+      (q.items || []).forEach((x) => ul.appendChild(el('li', null, x)));
+      b.appendChild(ul);
+    });
+    sec.appendChild(b); body.appendChild(sec);
+  }
+  if (app.examNight && (app.examNight.items || []).length) {
+    const sec = el('div', 'sec');
+    sec.appendChild(el('h2', null, 'ملحق د — ملخص ليلة الامتحان'));
+    const b = el('div', 'body');
+    if (app.examNight.title) b.appendChild(el('p', null, app.examNight.title));
+    const ul = el('ul');
+    app.examNight.items.forEach((x) => ul.appendChild(el('li', null, x)));
+    b.appendChild(ul);
+    sec.appendChild(b); body.appendChild(sec);
+  }
+  if ((app.mcq || []).length) {
+    const sec = el('div', 'sec');
+    sec.appendChild(el('h2', null, 'ملحق هـ — أسئلة اختيار من متعدد'));
+    const b = el('div', 'body');
+    app.mcq.forEach((q, i) => {
+      const d = el('div', 'sent');
+      d.appendChild(el('div', 'orig', `${i + 1}) ${q.q || ''}`));
+      const ul = el('ul');
+      (q.options || []).forEach((o, k) => ul.appendChild(el('li', null, `${'أبجد'[k] || k + 1}) ${o}`)));
+      d.appendChild(ul);
+      b.appendChild(d);
+    });
+    b.appendChild(el('h3', null, 'مفتاح الإجابات'));
+    b.appendChild(tableHtml(['رقم السؤال', 'الإجابة', 'التعليل'], app.mcq.map((q, i) => [String(i + 1), 'أبجد'[q.answer] || String((q.answer || 0) + 1), q.explain || ''])));
+    sec.appendChild(b); body.appendChild(sec);
+  }
+  if ((app.glossary || []).length) {
+    const sec = el('div', 'sec');
+    sec.appendChild(el('h2', null, 'ملحق و — قاموس المصطلحات الأبجدي'));
+    const b = el('div', 'body');
+    const sorted = app.glossary.slice().sort((a, b2) => String(a.term || '').localeCompare(String(b2.term || ''), 'ar'));
+    b.appendChild(tableHtml(['المصطلح', 'المعنى', 'ملاحظة'], sorted.map((g) => [g.term || '', g.meaning || '', g.note || ''])));
+    sec.appendChild(b); body.appendChild(sec);
+  }
+}
+
+function termsTableHtml(terms) {
+  return tableHtml(['المصطلح', 'المعنى', 'ملاحظة'], terms.map((t) => [t.term || '', t.meaning || '', t.note || '']));
+}
+function tableHtml(head, rows) {
+  const w = el('div', 'tbl');
+  const t = el('table');
+  if (head.length) {
+    const tr = el('tr');
+    head.forEach((h) => tr.appendChild(el('th', null, h)));
+    t.appendChild(tr);
+  }
+  rows.forEach((r) => {
+    const tr = el('tr');
+    r.forEach((c) => tr.appendChild(el('td', null, String(c ?? ''))));
+    t.appendChild(tr);
+  });
+  w.appendChild(t);
+  return w;
+}
+
+function mindmapSvg(m) {
+  const branches = m.branches || [];
+  const W = 720, H = 420, cx = W / 2, cy = H / 2;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('width', W); svg.setAttribute('height', H);
+  const n = Math.max(branches.length, 1);
+  const pts = branches.map((b, i) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    return { b, x: cx + Math.cos(ang) * W * 0.34, y: cy + Math.sin(ang) * H * 0.36 };
+  });
+  pts.forEach((p) => {
+    const line = document.createElementNS(svgNS, 'path');
+    line.setAttribute('d', `M${cx},${cy} Q${(cx + p.x) / 2},${cy} ${p.x},${p.y}`);
+    line.setAttribute('stroke', '#bcd3cf'); line.setAttribute('fill', 'none'); line.setAttribute('stroke-width', '2');
+    svg.appendChild(line);
+  });
+  const center = document.createElementNS(svgNS, 'g');
+  const cw = Math.max(140, Math.min(240, (m.center || '').length * 9 + 40));
+  const rect = document.createElementNS(svgNS, 'rect');
+  rect.setAttribute('x', cx - cw / 2); rect.setAttribute('y', cy - 22); rect.setAttribute('width', cw); rect.setAttribute('height', 44);
+  rect.setAttribute('rx', 10); rect.setAttribute('fill', '#0f6f68');
+  center.appendChild(rect);
+  const ct = document.createElementNS(svgNS, 'text');
+  ct.setAttribute('x', cx); ct.setAttribute('y', cy + 6); ct.setAttribute('text-anchor', 'middle');
+  ct.setAttribute('fill', '#fff'); ct.setAttribute('font-size', '14'); ct.setAttribute('font-weight', '700');
+  ct.textContent = m.center || '';
+  center.appendChild(ct);
+  svg.appendChild(center);
+  pts.forEach((p) => {
+    const g = document.createElementNS(svgNS, 'g');
+    const bw = Math.max(90, Math.min(190, (p.b.label || '').length * 8.5 + 26));
+    const r = document.createElementNS(svgNS, 'rect');
+    r.setAttribute('x', p.x - bw / 2); r.setAttribute('y', p.y - 16); r.setAttribute('width', bw); r.setAttribute('height', 32);
+    r.setAttribute('rx', 16); r.setAttribute('fill', '#eef7f5'); r.setAttribute('stroke', '#0f6f68'); r.setAttribute('stroke-width', '1.2');
+    g.appendChild(r);
+    const t = document.createElementNS(svgNS, 'text');
+    t.setAttribute('x', p.x); t.setAttribute('y', p.y + 5); t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('fill', '#0f6f68'); t.setAttribute('font-size', '12'); t.setAttribute('font-weight', '700');
+    t.textContent = p.b.label || '';
+    g.appendChild(t);
+    (p.b.children || []).slice(0, 4).forEach((c, k) => {
+      const ct2 = document.createElementNS(svgNS, 'text');
+      ct2.setAttribute('x', p.x); ct2.setAttribute('y', p.y + 30 + k * 14);
+      ct2.setAttribute('text-anchor', 'middle'); ct2.setAttribute('fill', '#5c6472'); ct2.setAttribute('font-size', '10');
+      ct2.textContent = String(c);
+      g.appendChild(ct2);
+    });
+    svg.appendChild(g);
+  });
+  const wrap = el('div', 'mindmap');
+  wrap.appendChild(svg);
+  return wrap;
+}
+
+/* ------------------------------- pdf ---------------------------------- */
+async function exportPdf() {
+  if (!state.memo) return;
+  const btn = $('#btn-export-pdf');
+  const status = $('#pdf-status');
+  btn.disabled = true;
+  status.classList.remove('hidden');
+  status.textContent = 'جاري بناء الـ PDF…';
+  try {
+    const [reg, bold] = await Promise.all([
+      fetch(FONT_REGULAR).then((r) => r.arrayBuffer()),
+      fetch(FONT_BOLD).then((r) => r.arrayBuffer()),
+    ]);
+    const blocks = memoToBlocks(state.memo);
+    const out = await buildPdf({
+      blocks,
+      meta: { title: (state.memo.book && state.memo.book.title) || 'مذكرة يلااا', author: 'Yalaa' },
+      fonts: { regular: new Uint8Array(reg), bold: new Uint8Array(bold) },
+    });
+    const blob = new Blob([out.bytes], { type: 'application/pdf' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (state.memo.book && state.memo.book.title ? state.memo.book.title : 'yalaa-memo') + '.pdf';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    status.textContent = `تم: ${out.pageCount} صفحة، ${out.bookmarks.length} علامة في الفهرس، ${(out.bytes.length / 1048576).toFixed(1)} ميجا.`;
+  } catch (e) {
+    console.error(e);
+    status.textContent = 'حصلت مشكلة في بناء الـ PDF: ' + e.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ------------------------------ gemini -------------------------------- */
+const GEMINI_MODEL = 'gemini-2.5-flash';
+const FONT_REGULAR = 'https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf';
+const FONT_BOLD = 'https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf';
+function getKey() { return localStorage.getItem('yalaa.gemini') || ''; }
+
+function promptForSection(section, text, mode) {
+  return `أنت مساعد متخصص في تحويل كتب المنهج الجامعي إلى مذكرة دراسية ثنائية اللغة.
+المطلوب منك تحويل النص التالي (القسم ${section.n} من الكتاب) إلى JSON فقط بدون أي كلام إضافي.
+${mode === 'explain' ? 'الشرح مبسط: اشرح الأفكار بالعربي، وترجم المصطلحات الأساسية فقط.' : 'ترجمة جملة بجملة كاملة: كل جملة من الأصل ولها ترجمة عربية كاملة أمينة. ممنوع التلخيص.'}
+
+القواعد:
+- ممنوع التلخيص وممنوع الشرح العام بدل الترجمة.
+- لو حاجة مش واضحة في الأصل اكتب "مش واضح في الأصل" بدل التخمين.
+- لو فيه خطأ في الأصل، اذكره في notes ولا تعدّل الترجمة على أساسه.
+- كل الحقول النصية بالعربية ما عدا orig وtitleOriginal.
+- أعد JSON بالشكل ده بالظبط:
+{"n":${section.n},"titleOriginal":"عنوان القسم كما في الأصل","titleArabic":"عنوان القسم بالعربي","paragraphs":[{"sentences":[{"orig":"الجملة الأصلية","ar":"ترجمتها","page":${section.startPage}}],"explanation":{"text":"شرح الفقرة","terms":[{"term":"","meaning":"","note":""}]}}],"terms":[{"term":"","meaning":"","note":""}],"notes":[],"exercises":[{"q":"","a":""}],"quickReview":[]}
+
+نص القسم:
+${text}`;
+}
+
+async function callGemini(key, prompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.2, responseMimeType: 'application/json', maxOutputTokens: 8192 },
+    }),
+  });
+  if (!res.ok) {
+    const t = await res.text();
+    throw new Error('Gemini: ' + res.status + ' ' + t.slice(0, 200));
+  }
+  const data = await res.json();
+  const txt = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts || []).map((p) => p.text || '').join('');
+  return JSON.parse(txt);
+}
+
+async function translateAll() {
+  const key = getKey();
+  if (!key) { openSettings(); toast('حط مفتاح Gemini الأول'); return; }
+  const doc = state.doc;
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  const memo = state.memo && state.memo.sections && state.memo.sections.length ? state.memo : {
+    format: 'yalaa-memo', version: 1,
+    book: { title: doc.name.replace(/\.pdf$/i, ''), author: '', language: doc.language, pages: doc.pageCount, source: doc.name },
+    mode,
+    sections: [],
+    appendices: {},
+  };
+  state.memo = memo;
+  const box = $('#translate-box');
+  box.classList.remove('hidden');
+  state.stop = false;
+  const total = doc.sections.length;
+  for (const s of doc.sections) {
+    if (state.stop) break;
+    if (memo.sections.some((x) => x.n === s.n)) continue;
+    const text = doc.pages.filter((p) => p.n >= s.startPage && p.n <= s.endPage).map((p) => `[صفحة ${p.n}]\n${p.text}`).join('\n\n').slice(0, 24000);
+    $('#tr-label').textContent = `القسم ${s.n} من ${total}: ${s.titleOriginal || ''}`;
+    try {
+      const js = await callGemini(key, promptForSection(s, text, mode));
+      js.n = s.n;
+      if (!js.titleOriginal) js.titleOriginal = s.titleOriginal;
+      memo.sections.push(js);
+      memo.sections.sort((a, b) => a.n - b.n);
+      await kvSet('memo', memo);
+      $('#tr-bar').style.width = `${(memo.sections.length / total) * 100}%`;
+      $('#tr-count').textContent = `${memo.sections.length} / ${total}`;
+    } catch (e) {
+      toast(e.message);
+      break;
+    }
+  }
+  await kvSet('memo', memo);
+  renderMemo();
+  show('memo');
+}
+
+/* ------------------------------ wiring -------------------------------- */
+async function saveDoc() { await kvSet('doc', state.doc); }
+
+function openSettings() {
+  const d = $('#dlg-settings');
+  $('#gem-key').value = getKey();
+  if (d.showModal) d.showModal();
+}
+
+function init() {
+  $('#btn-settings').addEventListener('click', openSettings);
+  $('#btn-key-save').addEventListener('click', () => {
+    const v = $('#gem-key').value.trim();
+    if (v) localStorage.setItem('yalaa.gemini', v); else localStorage.removeItem('yalaa.gemini');
+    $('#dlg-settings').close();
+    toast('تم حفظ المفتاح');
+  });
+  $('#btn-key-clear').addEventListener('click', () => { localStorage.removeItem('yalaa.gemini'); $('#gem-key').value = ''; toast('تم حذف المفتاح'); });
+
+  const drop = $('#drop'), fileInput = $('#file');
+  drop.addEventListener('click', () => fileInput.click());
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault(); drop.classList.remove('over');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', () => { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
+
+  $('#btn-to-plan').addEventListener('click', () => { renderPlan(); show('plan'); });
+  $('#btn-restart').addEventListener('click', () => { state.doc = null; state.memo = null; show('upload'); });
+  $('#btn-add-section').addEventListener('click', () => {
+    const last = state.doc.sections[state.doc.sections.length - 1];
+    state.doc.sections.push({ n: state.doc.sections.length + 1, titleOriginal: '', titleArabic: '', startPage: Math.min(state.doc.pageCount, last.endPage + 1), endPage: state.doc.pageCount });
+    recalcSections(); renderPlan(); saveDoc();
+  });
+  $('#btn-import').addEventListener('click', () => $('#memo-file').click());
+  $('#memo-file').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const memo = JSON.parse(await f.text());
+      if (!memo.sections) throw new Error('الملف مش مذكرة يلااا (مفيش sections)');
+      state.memo = memo;
+      await kvSet('memo', memo);
+      renderMemo();
+      show('memo');
+      toast('تم استيراد المذكرة');
+    } catch (err) { toast('ملف غير صالح: ' + err.message); }
+  });
+  $('#btn-translate').addEventListener('click', translateAll);
+  $('#btn-stop').addEventListener('click', () => { state.stop = true; toast('هيتوقف بعد القسم الحالي'); });
+  $('#btn-resume').addEventListener('click', translateAll);
+  $('#btn-export-pdf').addEventListener('click', exportPdf);
+  $('#btn-export-json').addEventListener('click', () => {
+    if (!state.memo) return;
+    const blob = new Blob([JSON.stringify(state.memo, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'yalaa-memo.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
+  $('#btn-back-plan').addEventListener('click', () => { renderPlan(); show('plan'); });
+
+  // restore last session
+  (async () => {
+    const doc = await kvGet('doc');
+    if (doc) {
+      state.doc = doc;
+      renderScan();
+      renderPlan();
+    }
+    const memo = await kvGet('memo');
+    if (memo && memo.sections && memo.sections.length) {
+      state.memo = memo;
+      renderMemo();
+      if (doc) show('memo'); else show('memo');
+    }
+  })();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+async function handleFile(file) {
+  if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') { toast('اختار ملف PDF'); return; }
+  const status = $('#upload-status');
+  status.classList.remove('hidden');
+  $('#up-label').textContent = 'جاري قراءة الصفحات…';
+  try {
+    const doc = await extractPdf(file, (i, n) => {
+      $('#up-bar').style.width = `${(i / n) * 100}%`;
+      $('#up-count').textContent = `${i} / ${n}`;
+    });
+    doc.sections = buildSections(doc);
+    state.doc = doc;
+    await kvSet('doc', doc);
+    renderScan();
+    show('scan');
+  } catch (e) {
+    console.error(e);
+    $('#up-label').textContent = 'مشكلة في قراءة الملف: ' + e.message;
+  }
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>
