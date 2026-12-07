@@ -2016,6 +2016,23 @@ function aiErrorText(e) {
   return 'مش قادر أوصل للسيرفر (' + ((e && e.message) || 'خطأ') + ').';
 }
 
+function promptForSection(section, text, mode) {
+  return `أنت مساعد متخصص في تحويل كتب المنهج الجامعي إلى مذكرة دراسية ثنائية اللغة.
+المطلوب منك تحويل النص التالي (القسم ${section.n} من الكتاب) إلى JSON فقط بدون أي كلام إضافي.
+${mode === 'explain' ? 'الشرح مبسط: اشرح الأفكار بالعربي، وترجم المصطلحات الأساسية فقط.' : 'ترجمة جملة بجملة كاملة: كل جملة من الأصل ولها ترجمة عربية كاملة أمينة. ممنوع التلخيص.'}
+
+القواعد:
+- ممنوع التلخيص وممنوع الشرح العام بدل الترجمة.
+- لو حاجة مش واضحة في الأصل اكتب "مش واضح في الأصل" بدل التخمين.
+- لو فيه خطأ في الأصل، اذكره في notes ولا تعدّل الترجمة على أساسه.
+- كل الحقول النصية بالعربية ما عدا orig وtitleOriginal.
+- أعد JSON بالشكل ده بالظبط:
+{"n":${section.n},"titleOriginal":"عنوان القسم كما في الأصل","titleArabic":"عنوان القسم بالعربي","paragraphs":[{"sentences":[{"orig":"الجملة الأصلية","ar":"ترجمتها","page":${section.startPage}}],"explanation":{"text":"شرح الفقرة","terms":[{"term":"","meaning":"","note":""}]}}],"terms":[{"term":"","meaning":"","note":""}],"notes":[],"exercises":[{"q":"","a":""}],"quickReview":[]}
+
+نص القسم:
+${text}`;
+}
+
 async function translateBook() {
   const doc = state.doc;
   if (!doc) return;
